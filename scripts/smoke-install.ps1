@@ -9,12 +9,17 @@
   FAIL; the script exits 1 if any check failed. A JSON report is written next
   to the installer unless -ReportPath is given.
 
+  By default it installs exactly as a user would, into the default per-user
+  location (%LOCALAPPDATA%\HOUND), and refuses to run if HOUND is already
+  installed there. On a development machine, pass -InstallDir to install into
+  a throw-away folder instead.
+
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File scripts\smoke-install.ps1 -Installer dist-release\HOUND_0.1.0_x64-setup.exe
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Installer,
-    [string]$InstallDir = (Join-Path $env:TEMP "hound-smoke-$([guid]::NewGuid().ToString('N').Substring(0,8))"),
+    [string]$InstallDir = "",
     [string]$ReportPath = "",
     [int]$LaunchTimeoutSeconds = 45,
     [switch]$RemoveData
@@ -51,9 +56,22 @@ if (Test-Path $sums) {
 $webview = Get-ItemProperty -ErrorAction SilentlyContinue "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}", "HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" | Select-Object -First 1
 Write-Output ("WebView2 before install: {0}" -f $(if ($webview) { $webview.pv } else { "not installed (the installer must bootstrap it)" }))
 
-# 1. Silent per-user install into a fresh directory.
+# 1. Silent per-user install: the default location (as a user would), or the
+#    folder given with -InstallDir.
+$uninstallEntry = { Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq "HOUND" } | Select-Object -First 1 }
+if (& $uninstallEntry) {
+    Write-Output "HOUND is already installed for this user; not touching it. Uninstall it first, or test on a clean machine."
+    exit 2
+}
+$installArgs = @("/S")
+if ($InstallDir) { $installArgs += "/D=$InstallDir" }
 $sw = [Diagnostics.Stopwatch]::StartNew()
-$p = Start-Process -FilePath $Installer -ArgumentList "/S", "/D=$InstallDir" -PassThru -Wait
+$p = Start-Process -FilePath $Installer -ArgumentList $installArgs -PassThru -Wait
+# Where it really went: Windows' uninstall entry is authoritative (the
+# installer may reuse a previous install's folder).
+$entry = & $uninstallEntry
+if ($entry -and $entry.InstallLocation) { $InstallDir = $entry.InstallLocation.Trim('"') }
+Write-Output ("Install location: {0}" -f $(if ($InstallDir) { $InstallDir } else { "unknown (no uninstall entry)" }))
 Check "installer exit code 0" ($p.ExitCode -eq 0) "exit $($p.ExitCode), $([int]$sw.Elapsed.TotalSeconds)s"
 $exe = Get-ChildItem -Path $InstallDir -Filter *.exe -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch "uninstall" } | Select-Object -First 1
 Check "application installed" ($null -ne $exe) $(if ($exe) { $exe.FullName } else { $InstallDir })
@@ -107,7 +125,14 @@ if (Test-Path $un) {
     $deadline = (Get-Date).AddSeconds(30)
     while ((Get-Date) -lt $deadline -and (& $findShortcut)) { Start-Sleep -Milliseconds 500 }
     $shortcut = & $findShortcut
-    Check "Start menu shortcut removed" ($null -eq $shortcut) $(if ($shortcut) { $shortcut.FullName } else { "" })
+    $scDetail = ""
+    if ($shortcut) {
+        # The uninstaller removes the shortcut only if its target matches the
+        # install folder exactly; record both so a mismatch can be diagnosed.
+        $target = try { (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut.FullName).TargetPath } catch { "unreadable" }
+        $scDetail = "{0}; target {1}; install folder {2}" -f $shortcut.FullName, $target, $InstallDir
+    }
+    Check "Start menu shortcut removed" ($null -eq $shortcut) $scDetail
 }
 $dataLeft = Test-Path $dataDir
 Write-Output ("User data after uninstall: {0}" -f $(if ($dataLeft) { "kept at $dataDir (projects, evidence and settings are never deleted by the uninstaller)" } else { "none" }))
