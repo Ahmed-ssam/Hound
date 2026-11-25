@@ -2,7 +2,7 @@
 
 > Persistent project document. Update with every change to module status.
 
-**Current phase:** Phase 10 release candidate built (v0.1.0 installers, checksums, smoke test 11/11) → exit criterion pending a clean-machine test; release waits on the v0.1.0 tag and, optionally, code signing (O-4)
+**Current phase:** Phase 10: v0.1.0 draft release built and attested by CI; install smoke test 11/11 on a clean Windows Server 2025 runner → publish the draft; Windows 10 and 11 desktop tests still pending
 **Last updated:** 2026-11-25
 **Branch:** `main` on [github.com/Ahmed-ssam/Hound](https://github.com/Ahmed-ssam/Hound) — Phases 0–10 committed and pushed
 **Repository location:** `Documents\HOUND` (short path required — ADR-0010)
@@ -101,10 +101,9 @@ cargo run -p hound-bench --release -- run research/manifests/<name>.json   # HOU
 
 ## Next tasks (to finish Phase 10)
 
-1. Check CI on GitHub (Actions tab) for the first push.
-2. Tag `v0.1.0` and push the tag; the release workflow builds, attests and drafts the release. Optional before that: code signing (O-4).
-3. Clean-machine test on Windows 10 and 11 (Sandbox or VM) with `scripts/smoke-install.ps1`; record both reports.
-4. Publish the draft release.
+1. Review and publish the v0.1.0 draft release (built, smoke-tested and attested by release run #4).
+2. Clean-machine test on a Windows 10 and a Windows 11 desktop (Sandbox or VM) with `scripts/smoke-install.ps1`; record both reports.
+3. Optional: code signing (O-4).
 
 ## Limitations
 

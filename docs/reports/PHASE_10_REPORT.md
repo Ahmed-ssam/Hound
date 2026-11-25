@@ -20,7 +20,22 @@ Totals: **279 Rust tests, 51 frontend tests**, clippy clean, dependency rules ho
 | Repository | `main` pushed to github.com/Ahmed-ssam/Hound (author "HOUND contributors", GitHub noreply email); placeholder-only folders from Phase 0 removed in a follow-up commit | — |
 | Polish | Footer shows `v0.1.0 · pre-alpha` instead of a development phase; the build-phase constants, which had not been bumped since Phase 7, now match the release | 51 frontend tests |
 
-## Exit criterion: clean-machine install on Windows 10 and 11 — **not yet met**
+## Exit criterion: clean-machine install on Windows 10 and 11 — **partly met**
+
+**Update (2026-11-26): the release workflow passed on a clean machine.** Release run #4
+for tag `v0.1.0` (`30fd7eb`) passed all 11 smoke checks on GitHub's clean
+**Windows Server 2025** runner, then produced attestations and a draft release.
+Getting there took three fixes, all found only on the clean runner:
+
+| Run | Result on the clean runner | Fix |
+|---|---|---|
+| #1 | Database not found 3 s after the window opened; shortcut still present right after uninstall | Checks now wait up to 30 s (`e226063`) |
+| #2 | Database still missing after 30 s | **App bug:** Tauri created the window (and WebView2) before HOUND's startup opened the database, so startup could stall behind the webview, and the interface could call the core before its state existed. The window is now created at the end of startup (`b0e3cd9`). Failed checks are now public annotations |
+| #3 | Database fixed; Start menu shortcut left after uninstall | The test installed into a custom folder (`/D=`), which Tauri's uninstaller did not match. It now installs into the default per-user location, as users do (`30fd7eb`) |
+| #4 | **11/11 PASS**, attested, draft release created | — |
+
+Still not covered: a Windows 10 desktop and a Windows 11 desktop (the runner is a server
+edition without an interactive user). The original notes follow.
 
 * This machine is Windows 11 **Home**: Windows Sandbox does not exist on Home,
   there is no VM, and HOUND's own data folder already exists here. The smoke
