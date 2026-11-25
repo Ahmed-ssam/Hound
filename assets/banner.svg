@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Hound">
+  <title>Hound</title>
+  <desc>The Hound logo between an animated surface graph being discovered and a gateway that lets allowed requests through and stops blocked ones.</desc>
+  <defs>
+    <pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#2a3040"/>
+    </pattern>
+    <radialGradient id="halo" cx="50%" cy="48%" r="38%">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#8B5CF6" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0" x2="1">
+      <stop offset="0" stop-color="#00D9FF" stop-opacity="0"/>
+      <stop offset="0.7" stop-color="#00D9FF" stop-opacity="0"/>
+      <stop offset="0.94" stop-color="#00D9FF" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#00D9FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edgefade" x1="0" x2="1">
+      <stop offset="0" stop-color="#111318"/>
+      <stop offset="0.06" stop-color="#111318" stop-opacity="0"/>
+      <stop offset="0.94" stop-color="#111318" stop-opacity="0"/>
+      <stop offset="1" stop-color="#111318"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" x2="1">
+      <stop offset="0" stop-color="#8B5CF6" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#00D9FF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="left"><rect x="20" y="20" width="420" height="360"/></clipPath>
+    <clipPath id="hound-cut"><path clip-rule="evenodd" d="M0 0H960V750H0Z M370 270H480V329H370Z"/></clipPath>
+    <style>
+      /* Surface graph: edges draw in, nodes appear, then everything fades and repeats. */
+      .e { fill: none; stroke: #00D9FF; stroke-opacity: .55; stroke-width: 1.6; stroke-dasharray: 160; stroke-dashoffset: 160;
+           animation: draw 9s ease-in-out infinite; }
+      .e.out { stroke: #FF4D5E; stroke-opacity: .6; stroke-dasharray: 5 6; stroke-dashoffset: 0; opacity: 0; animation: outlink 9s ease-in-out infinite; }
+      .n { fill: #111318; stroke: #00D9FF; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center;
+           animation: pop 9s ease-out infinite; }
+      .n.core { fill: #00D9FF; }
+      .n.out { stroke: #FF4D5E; animation-name: popout; }
+      .ring { fill: none; stroke: #00D9FF; stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center;
+              animation: ring 3s ease-out infinite; }
+      .scan { animation: scan 4.5s linear infinite; }
+      @keyframes draw { 0% { stroke-dashoffset: 160; opacity: 1 } 35%, 82% { stroke-dashoffset: 0; opacity: 1 } 95%, 100% { stroke-dashoffset: 0; opacity: 0 } }
+      @keyframes outlink { 0%, 40% { opacity: 0 } 50%, 82% { opacity: 1 } 95%, 100% { opacity: 0 } }
+      @keyframes pop { 0% { opacity: 0; transform: scale(.2) } 8%, 82% { opacity: 1; transform: scale(1) } 95%, 100% { opacity: 0; transform: scale(1) } }
+      @keyframes popout { 0%, 42% { opacity: 0; transform: scale(.2) } 50%, 82% { opacity: 1; transform: scale(1) } 95%, 100% { opacity: 0 } }
+      @keyframes ring { 0% { opacity: .8; transform: scale(1) } 100% { opacity: 0; transform: scale(3.2) } }
+      @keyframes scan { 0% { transform: translateX(-140px) } 100% { transform: translateX(440px) } }
+
+      /* Gateway: requests travel from Hound to the target; the gate lets some through and stops others. */
+      .req { opacity: 0; }
+      .pass { fill: #00D9FF; animation: pass 4s linear infinite; }
+      .block { fill: #00D9FF; animation: block 4s linear infinite; }
+      .burst { fill: none; stroke: #FF4D5E; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; animation: burst 4s linear infinite; }
+      .gate { animation: gate 4s linear infinite; }
+      .target { animation: target 4s ease-out infinite; }
+      @keyframes pass { 0% { opacity: 0; transform: translateX(0) } 6% { opacity: 1 } 88% { opacity: 1; transform: translateX(330px) } 100% { opacity: 0; transform: translateX(345px) } }
+      @keyframes block { 0% { opacity: 0; transform: translateX(0); fill: #00D9FF } 6% { opacity: 1 } 50% { opacity: 1; transform: translateX(196px); fill: #00D9FF }
+                         54% { opacity: 1; transform: translateX(200px); fill: #FF4D5E } 70%, 100% { opacity: 0; transform: translateX(200px); fill: #FF4D5E } }
+      @keyframes burst { 0%, 50% { opacity: 0; transform: scale(.4) } 54% { opacity: .9; transform: scale(1) } 72%, 100% { opacity: 0; transform: scale(2.6) } }
+      @keyframes gate { 0%, 48% { stroke: #8B5CF6 } 53% { stroke: #FF4D5E } 62%, 100% { stroke: #8B5CF6 } }
+      @keyframes target { 0%, 80% { stroke-opacity: .5 } 88% { stroke-opacity: 1 } 100% { stroke-opacity: .5 } }
+
+      .shimmer { stroke-dasharray: 120 1400; animation: shimmer 6s linear infinite; }
+      @keyframes shimmer { 0% { stroke-dashoffset: 1400 } 100% { stroke-dashoffset: 0 } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .e, .n, .e.out { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
+        .ring, .scan, .req, .burst, .shimmer { animation: none; display: none; }
+        .gate, .target { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="400" fill="#111318"/>
+  <rect width="1280" height="400" fill="url(#dots)"/>
+  <rect width="1280" height="400" fill="url(#halo)"/>
+
+  <!-- Left: the surface graph being discovered -->
+  <g clip-path="url(#left)">
+    <g>
+      <path class="e" style="animation-delay:.0s" d="M90 120 L190 80"/>
+      <path class="e" style="animation-delay:.2s" d="M90 120 L170 200"/>
+      <path class="e" style="animation-delay:.4s" d="M190 80 L290 140"/>
+      <path class="e" style="animation-delay:.5s" d="M170 200 L290 140"/>
+      <path class="e" style="animation-delay:.7s" d="M170 200 L260 280"/>
+      <path class="e" style="animation-delay:.9s" d="M290 140 L390 200"/>
+      <path class="e" style="animation-delay:1.0s" d="M260 280 L390 200"/>
+      <path class="e" style="animation-delay:1.2s" d="M260 280 L360 330"/>
+      <path class="e" style="animation-delay:1.3s" d="M170 200 L110 300"/>
+      <path class="e" style="animation-delay:1.5s" d="M110 300 L60 220"/>
+      <path class="e" style="animation-delay:1.6s" d="M90 120 L60 220"/>
+      <path class="e" style="animation-delay:1.8s" d="M390 200 L360 330"/>
+      <path class="e" style="animation-delay:1.9s" d="M190 80 L300 50"/>
+      <!-- Out-of-scope link: mapped, never requested -->
+      <path class="e out" d="M300 50 L410 80"/>
+      <path class="e out" style="animation-delay:.3s" d="M110 300 L70 360"/>
+    </g>
+    <circle class="n core" style="animation-delay:.0s" cx="90" cy="120" r="7"/>
+    <circle class="ring" cx="90" cy="120" r="7"/>
+    <circle class="n" style="animation-delay:.3s" cx="190" cy="80" r="6"/>
+    <circle class="n" style="animation-delay:.5s" cx="170" cy="200" r="7"/>
+    <circle class="n" style="animation-delay:.8s" cx="290" cy="140" r="6"/>
+    <circle class="n" style="animation-delay:1.0s" cx="260" cy="280" r="6"/>
+    <circle class="n" style="animation-delay:1.2s" cx="390" cy="200" r="6"/>
+    <circle class="n" style="animation-delay:1.4s" cx="360" cy="330" r="5"/>
+    <circle class="n" style="animation-delay:1.5s" cx="110" cy="300" r="5"/>
+    <circle class="n" style="animation-delay:1.7s" cx="60" cy="220" r="5"/>
+    <circle class="n" style="animation-delay:2.0s" cx="300" cy="50" r="5"/>
+    <circle class="n out" cx="410" cy="80" r="5"/>
+    <circle class="n out" style="animation-delay:.3s" cx="70" cy="360" r="5"/>
+    <rect class="scan" x="0" y="20" width="120" height="360" fill="url(#sweep)"/>
+  </g>
+
+  <!-- Right: the gateway between Hound and the target -->
+  <g>
+    <path d="M840 150 H1215 M840 200 H1215 M840 250 H1215" stroke="#262A35" stroke-width="2" stroke-dasharray="2 8"/>
+    <!-- gate -->
+    <path class="gate" d="M1040 112 V288" stroke="#8B5CF6" stroke-width="5" stroke-linecap="round"/>
+    <path d="M1026 120 H1054 M1026 280 H1054" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round"/>
+    <!-- target -->
+    <g class="target" fill="#171A21" stroke="#00D9FF" stroke-opacity=".5" stroke-width="2">
+      <rect x="1180" y="140" width="62" height="34" rx="7"/>
+      <rect x="1180" y="183" width="62" height="34" rx="7"/>
+      <rect x="1180" y="226" width="62" height="34" rx="7"/>
+    </g>
+    <g fill="#00D9FF">
+      <circle cx="1196" cy="157" r="3"/><circle cx="1196" cy="200" r="3"/><circle cx="1196" cy="243" r="3"/>
+    </g>
+    <!-- source: requests leave from Hound -->
+    <circle cx="848" cy="200" r="9" fill="none" stroke="#8B5CF6" stroke-width="2" stroke-opacity=".8"/>
+    <circle class="ring" style="stroke:#8B5CF6" cx="848" cy="200" r="9"/>
+    <path d="M848 150 V250" stroke="#8B5CF6" stroke-opacity=".35" stroke-width="2"/>
+    <!-- requests (start at x=850, gate at x=1040, target at x=1180) -->
+    <circle class="req pass" style="animation-delay:0s" cx="850" cy="150" r="6"/>
+    <circle class="req block" style="animation-delay:.8s" cx="850" cy="200" r="6"/>
+    <circle class="burst" style="animation-delay:.8s" cx="1046" cy="200" r="8"/>
+    <circle class="req pass" style="animation-delay:1.6s" cx="850" cy="250" r="6"/>
+    <circle class="req pass" style="animation-delay:2.4s" cx="850" cy="200" r="6"/>
+    <circle class="req block" style="animation-delay:3.2s" cx="850" cy="150" r="6"/>
+    <circle class="burst" style="animation-delay:3.2s" cx="1046" cy="150" r="8"/>
+  </g>
+
+  <!-- Soft fade at the left and right edges -->
+  <rect width="1280" height="400" fill="url(#edgefade)"/>
+
+  <!-- The Hound logo, exactly as supplied (white on dark, no effects) -->
+  <svg x="466" y="62" width="348" height="260" viewBox="40 40 885 660" color="#FFFFFF">
+    <path clip-path="url(#hound-cut)" fill="none" stroke="currentColor" stroke-width="49" stroke-miterlimit="10" d="M406.3 300 L524 490.5 L584.4 391.2 L686 361 Q710 354 723.3 332.8 L812 192 L645 142 L618 115.5 Q592 77.5 545 77.5 L188.6 77.5 L257.3 186 Q286.7 232.5 341.7 232.5 L527 232.5"/>
+    <circle cx="527" cy="227.5" r="59.5" fill="currentColor"/>
+    <g fill="none" stroke="currentColor" stroke-width="27.5">
+      <path d="M69.5 533 V685 M202 533 V685"/>
+      <path d="M69.5 607 H202" stroke-width="23"/>
+      <rect x="255" y="585" width="126" height="87.5" rx="23"/>
+      <path d="M429.5 571 V649.5 A23 23 0 0 0 452.5 672.5 H526 A23 23 0 0 0 549 649.5 V571"/>
+      <path d="M601 685 V608 A23 23 0 0 1 624 585 H696 A23 23 0 0 1 719 608 V685"/>
+      <path d="M892 530 V649.5 A23 23 0 0 1 869 672.5 H794 A23 23 0 0 1 771 649.5 V608 A23 23 0 0 1 794 585 H892"/>
+    </g>
+  </svg>
+
+  <!-- Bottom rule -->
+  <path d="M120 372 H1160" stroke="url(#rule)" stroke-width="1.5" opacity=".7"/>
+  <path class="shimmer" d="M120 372 H1160" stroke="#00D9FF" stroke-width="2" stroke-linecap="round"/>
+</svg>
