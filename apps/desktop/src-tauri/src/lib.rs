@@ -86,6 +86,13 @@ pub fn run() {
                 hunts: Mutex::default(),
                 data_dir,
             });
+            // Create the window only now (it has `"create": false` in the
+            // config): the database is open and the state is registered before
+            // the interface can call into the core, however slowly WebView2
+            // starts on a fresh machine.
+            for config in app.config().app.windows.iter().filter(|w| !w.create) {
+                tauri::WebviewWindowBuilder::from_config(app.handle(), config)?.build()?;
+            }
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

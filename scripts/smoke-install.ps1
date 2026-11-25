@@ -28,6 +28,11 @@ function Check([string]$name, [bool]$ok, [string]$detail = "") {
     if (-not $ok) { $script:failed = $true }
     $tag = if ($ok) { "PASS" } else { "FAIL" }
     Write-Output ("{0}  {1}{2}" -f $tag, $name, $(if ($detail) { " - $detail" } else { "" }))
+    # On GitHub Actions, failures also become annotations, which are visible
+    # on the run page without signing in (logs are not).
+    if (-not $ok -and $env:GITHUB_ACTIONS -eq "true") {
+        Write-Output ("::error title=Smoke test: {0}::{1}" -f $name, $(if ($detail) { $detail } else { "failed" }))
+    }
 }
 
 $Installer = (Resolve-Path $Installer).Path
@@ -116,4 +121,8 @@ $report = [ordered]@{
 if (-not $ReportPath) { $ReportPath = Join-Path (Split-Path $Installer) ("smoke-windows-" + $os.BuildNumber + ".json") }
 $report | ConvertTo-Json -Depth 5 | Out-File -Encoding utf8 $ReportPath
 Write-Output "Report: $ReportPath"
+if ($env:GITHUB_ACTIONS -eq "true") {
+    $summary = ($results.GetEnumerator() | ForEach-Object { "{0} {1}" -f $(if ($_.Value.ok) { "PASS" } else { "FAIL" }), $_.Key }) -join "; "
+    Write-Output ("::notice title=Smoke test on {0}::{1}" -f $os.Caption, $summary)
+}
 if ($failed) { Write-Output "RESULT: FAIL"; exit 1 } else { Write-Output "RESULT: PASS" }
