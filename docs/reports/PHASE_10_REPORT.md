@@ -17,6 +17,7 @@ Totals: **279 Rust tests, 51 frontend tests**, clippy clean, dependency rules ho
 | Docs | `docs/USER_GUIDE.md`, `docs/release/RELEASE_NOTES.md`, `CHANGELOG.md`, `SECURITY.md` (private vulnerability reporting) | — |
 | License | **Apache-2.0** (owner decision, ADR-0007 accepted): `LICENSE`, `NOTICE` (third-party components; logo and hero image excluded); the NSIS installer shows a license page; package metadata updated. Installers rebuilt: setup `13714a24…cf474e6`, MSI `ff1238f9…f918d160` (full hashes in `dist-release/SHA256SUMS.txt`) | smoke test 11/11 again |
 | Image rights | The logo and hero image are owned by the project owner (confirmed); NOTICE says they ship with HOUND outside the Apache license, all other rights reserved | — |
+| Repository | `main` pushed to github.com/Ahmed-ssam/Hound (author "HOUND contributors", GitHub noreply email); placeholder-only folders from Phase 0 removed in a follow-up commit | — |
 | Polish | Footer shows `v0.1.0 · pre-alpha` instead of a development phase; the build-phase constants, which had not been bumped since Phase 7, now match the release | 51 frontend tests |
 
 ## Exit criterion: clean-machine install on Windows 10 and 11 — **not yet met**
@@ -34,7 +35,6 @@ Totals: **279 Rust tests, 51 frontend tests**, clippy clean, dependency rules ho
 
 | # | Decision | Why it blocks |
 |---|---|---|
-| O-7 | Commit author identity and a GitHub remote | Nothing is committed; provenance records `git_commit: none` |
 | O-4 | Code-signing certificate | Unsigned installers trigger SmartScreen warnings |
 | — | Publishing the release | Outward-facing; the workflow only drafts it |
 

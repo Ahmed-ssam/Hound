@@ -20,6 +20,6 @@
 * Every PR updates `docs/DEVELOPMENT_STATUS.md` when it changes module status.
 
 ## Tests
-* Rust: unit tests next to code, integration tests in `tests/`, property tests (`proptest`) for gateway and URL canonicalization.
+* Rust: unit tests next to code, integration tests in each crate's own `tests/` folder (cross-crate and end-to-end suites live in `research/`), property tests (`proptest`) for gateway and URL canonicalization.
 * Frontend: Vitest + Testing Library for components and stores.
 * Benchmarks: `research/` with manifests; never hand-edited results.

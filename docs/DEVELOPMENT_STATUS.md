@@ -2,9 +2,9 @@
 
 > Persistent project document. Update with every change to module status.
 
-**Current phase:** Phase 10 release candidate built (v0.1.0 installers, checksums, smoke test 11/11) → exit criterion pending a clean-machine test; release blocked on owner decisions (O-4, O-7)
+**Current phase:** Phase 10 release candidate built (v0.1.0 installers, checksums, smoke test 11/11) → exit criterion pending a clean-machine test; release waits on the v0.1.0 tag and, optionally, code signing (O-4)
 **Last updated:** 2026-11-25
-**Branch:** `phase-1/desktop-foundation` — Phases 1–10, **nothing committed yet** (O-7)
+**Branch:** `main` on [github.com/Ahmed-ssam/Hound](https://github.com/Ahmed-ssam/Hound) — Phases 0–10 committed and pushed
 **Repository location:** `Documents\HOUND` (short path required — ADR-0010)
 
 **Toolchain:** Rust 1.100.0 stable (MSVC) · Node.js 26.13.1 / npm 11.20.0 · Git 2.56.1 · VS 2022 Build Tools (C++)
@@ -83,7 +83,7 @@ Workers (6) · Evidence, verification, reports (7) · Advanced investigation (8)
 | O-15 | AI hypotheses are lab-only; all benchmarks are author-written (no Suite I) | Third-party lab apps before any claim |
 | O-4 | Code-signing certificate availability unknown | Project owner, before Phase 10 |
 | O-6 | ~~Hero image rights~~ — resolved: owned by the project owner; distributed with HOUND, not under Apache-2.0 (see NOTICE) | — |
-| O-7 | No commits, no GitHub remote; Git `user.name`/`user.email` not configured | Project owner |
+| O-7 | ~~No commits or remote~~ — resolved: `main` pushed to github.com/Ahmed-ssam/Hound; repo-local author "HOUND contributors" with a GitHub noreply email | — |
 | O-8 | Settings: invalid number input resets to the stored value | Polish |
 | O-9 | ~~GPU blocked by old NVIDIA driver~~ — resolved: driver 621.40, qwen3:4b runs on CUDA (4.7 s/doc) | — |
 | O-10 | PDF parsing only tested on malformed input | Add fixtures |
@@ -101,8 +101,8 @@ cargo run -p hound-bench --release -- run research/manifests/<name>.json   # HOU
 
 ## Next tasks (to finish Phase 10)
 
-1. Owner decisions: commit identity and remote (O-7), code signing (O-4). License (Apache-2.0) and image rights decided.
-2. Commit, push, tag `v0.1.0`; the release workflow builds, attests and drafts the release.
+1. Check CI on GitHub (Actions tab) for the first push.
+2. Tag `v0.1.0` and push the tag; the release workflow builds, attests and drafts the release. Optional before that: code signing (O-4).
 3. Clean-machine test on Windows 10 and 11 (Sandbox or VM) with `scripts/smoke-install.ps1`; record both reports.
 4. Publish the draft release.
 
