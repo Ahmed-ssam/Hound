@@ -72,7 +72,19 @@ if ($exe) {
     Start-Sleep -Seconds 3
     $app.Refresh()
     Check "still running after 3 s" (-not $app.HasExited)
-    Check "database created or opened" (Test-Path (Join-Path $dataDir "hound.db")) $(if ($dbExisted) { "existing data folder (not a clean machine)" } else { "new data folder" })
+    # On a fresh machine the first launch also sets up WebView2's profile, and
+    # the window can appear before startup has created the database: wait for it.
+    $db = Join-Path $dataDir "hound.db"
+    $dbWait = [Diagnostics.Stopwatch]::StartNew()
+    while ($dbWait.Elapsed.TotalSeconds -lt 30 -and -not (Test-Path $db) -and -not $app.HasExited) { Start-Sleep -Milliseconds 500 }
+    $dbOk = Test-Path $db
+    $dbDetail = "{0}, after {1:N1} s" -f $(if ($dbExisted) { "existing data folder (not a clean machine)" } else { "new data folder" }), $dbWait.Elapsed.TotalSeconds
+    if (-not $dbOk) {
+        # Evidence for diagnosis: where did HOUND-related folders end up?
+        $found = Get-ChildItem $env:APPDATA, $env:LOCALAPPDATA -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match "hound" } | ForEach-Object { $_.FullName }
+        $dbDetail += "; expected $db; HOUND folders: " + $(if ($found) { $found -join ", " } else { "none" })
+    }
+    Check "database created or opened" $dbOk $dbDetail
     $wv = Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Where-Object { $_.Parent.Id -eq $app.Id -or $_.Path -like "*EdgeWebView*" } | Select-Object -First 1
     Check "WebView2 runtime running" ($null -ne $wv)
     if (-not $app.HasExited) { $app.CloseMainWindow() | Out-Null; Start-Sleep -Seconds 2; if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force } }
@@ -85,8 +97,12 @@ if (Test-Path $un) {
     $deadline = (Get-Date).AddSeconds(30)
     while ((Get-Date) -lt $deadline -and (Get-ChildItem $InstallDir -Filter *.exe -ErrorAction SilentlyContinue)) { Start-Sleep -Milliseconds 500 }
     Check "application removed" (-not (Get-ChildItem $InstallDir -Filter *.exe -ErrorAction SilentlyContinue))
-    $shortcut = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "HOUND*.lnk" -ErrorAction SilentlyContinue | Select-Object -First 1
-    Check "Start menu shortcut removed" ($null -eq $shortcut)
+    # The uninstaller removes shortcuts after the files: wait for that too.
+    $findShortcut = { Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "HOUND*.lnk" -ErrorAction SilentlyContinue | Select-Object -First 1 }
+    $deadline = (Get-Date).AddSeconds(30)
+    while ((Get-Date) -lt $deadline -and (& $findShortcut)) { Start-Sleep -Milliseconds 500 }
+    $shortcut = & $findShortcut
+    Check "Start menu shortcut removed" ($null -eq $shortcut) $(if ($shortcut) { $shortcut.FullName } else { "" })
 }
 $dataLeft = Test-Path $dataDir
 Write-Output ("User data after uninstall: {0}" -f $(if ($dataLeft) { "kept at $dataDir (projects, evidence and settings are never deleted by the uninstaller)" } else { "none" }))

@@ -68,6 +68,14 @@ jobs:
           $setup = Get-ChildItem dist-release -Filter *-setup.exe | Select-Object -First 1
           ./scripts/smoke-install.ps1 -Installer $setup.FullName -RemoveData
 
+      - name: Keep the smoke-test report (also when it fails)
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: smoke-report
+          path: dist-release/smoke-*.json
+          if-no-files-found: ignore
+
       - name: Build-provenance attestations
         uses: actions/attest-build-provenance@v3
         with:
