@@ -11,7 +11,8 @@
 ![Status](https://img.shields.io/badge/Status-Pre--alpha-FF9F43?style=flat-square&labelColor=171A21)
 ![License](https://img.shields.io/badge/License-Apache--2.0-00D9FF?style=flat-square&labelColor=171A21)
 
-<a href="https://github.com/Ahmed-ssam/Hound/releases/latest"><img src="assets/btn-windows.svg" alt="Download for Windows" height="56"></a>
+<!-- Direct download of the current installer. Update the version in this link with each release (pre-releases are not "latest"). -->
+<a href="https://github.com/Ahmed-ssam/Hound/releases/download/v0.1.0/HOUND_0.1.0_x64-setup.exe"><img src="assets/btn-windows.svg" alt="Download for Windows" height="56"></a>
 <a href="docs/USER_GUIDE.md"><img src="assets/btn-guide.svg" alt="User guide" height="56"></a>
 <a href="research/RESULTS.md"><img src="assets/btn-research.svg" alt="Research results" height="56"></a>
 
@@ -129,7 +130,7 @@ show is spelled out in [research/RESULTS.md](research/RESULTS.md). Run them with
 
 ## Install
 
-Download the installer from [Releases](https://github.com/Ahmed-ssam/Hound/releases/latest):
+Download the installer from [Releases](https://github.com/Ahmed-ssam/Hound/releases):
 `HOUND_<version>_x64-setup.exe` (per-user, no administrator rights) or the `.msi`
 (per-machine). Check it against `SHA256SUMS.txt`:
 
