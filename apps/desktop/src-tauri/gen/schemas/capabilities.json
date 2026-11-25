@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Main window: HOUND's own commands plus core window/event basics. No shell, fs, http or dialog plugins are exposed (THREAT_MODEL T-9).","local":true,"windows":["main"],"permissions":["core:default"]}}

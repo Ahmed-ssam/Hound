@@ -1,0 +1,81 @@
+/* HOUND design tokens — palette from assets/brand/README.md */
+:root,
+[data-theme="dark"] {
+  --bg: #111318;
+  --surface-1: #171a21;
+  --surface-2: #1e222b;
+  --surface-3: #262a35;
+  --border: #262a35;
+  --border-strong: #353a48;
+  --text: #e6e8ee;
+  --text-muted: #9097a6;
+  --text-faint: #646b7a;
+
+  --violet: #8b5cf6;
+  --violet-soft: rgb(139 92 246 / 0.14);
+  --cyan: #00d9ff;
+  --cyan-soft: rgb(0 217 255 / 0.12);
+  --magenta: #ff2dbd;
+  --magenta-soft: rgb(255 45 189 / 0.12);
+  --amber: #ff9f43;
+  --amber-soft: rgb(255 159 67 / 0.14);
+  --red: #ff4d5e;
+  --red-soft: rgb(255 77 94 / 0.14);
+  --green: #3ddc97;
+
+  --logo-filter: none;
+  --shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f4f5f8;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f4;
+  --surface-3: #e2e5ec;
+  --border: #dde1e8;
+  --border-strong: #c7ccd6;
+  --text: #151821;
+  --text-muted: #555d6e;
+  --text-faint: #858c9b;
+
+  --violet: #6d3fe0;
+  --violet-soft: rgb(109 63 224 / 0.1);
+  --cyan: #007f99;
+  --cyan-soft: rgb(0 127 153 / 0.1);
+  --magenta: #c4148c;
+  --magenta-soft: rgb(196 20 140 / 0.1);
+  --amber: #b45f06;
+  --amber-soft: rgb(180 95 6 / 0.12);
+  --red: #c8283a;
+  --red-soft: rgb(200 40 58 / 0.1);
+  --green: #12865a;
+
+  --shadow: 0 8px 24px rgb(20 24 33 / 0.08);
+  color-scheme: light;
+}
+
+:root {
+  --font-sans: "Outfit Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  --radius-s: 6px;
+  --radius: 10px;
+  --radius-l: 14px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 160ms;
+}
+
+[data-reduce-motion="true"] {
+  --dur: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

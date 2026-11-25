@@ -1,0 +1,10 @@
+[package]
+name = "hound-redact"
+description = "Secret and personal-data scrubbing shared by AI requests, evidence capture and report export"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+regex = "1.13.2"

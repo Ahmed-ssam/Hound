@@ -1,0 +1,11 @@
+{
+  "ai": null,
+  "extractor": "deterministic.v1",
+  "git_commit": "uncommitted",
+  "gold_sha256": "377039a9371f930f4634975e941a7d3e04ddb2e542fcae8b89f0766641755dd7",
+  "hound_version": "0.1.0",
+  "os": "windows",
+  "started_at": "2026-11-25T07:06:02.167Z",
+  "suite": "HOUND-Bench P/C",
+  "suite_version": "0.1.0"
+}

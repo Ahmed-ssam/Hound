@@ -1,0 +1,28 @@
+[package]
+name = "hound-orchestrator"
+description = "Runs planned hunt tasks with bounded concurrency, budgets and a cancellation tree"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-planner.workspace = true
+hound-gateway.workspace = true
+hound-discovery.workspace = true
+hound-workers.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+tracing.workspace = true
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio = { version = "1.54.1", features = ["time", "macros"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "time"] }
+tempfile.workspace = true
+chrono.workspace = true
+hound-scope.workspace = true
+hound-verify.workspace = true
+hound-report.workspace = true

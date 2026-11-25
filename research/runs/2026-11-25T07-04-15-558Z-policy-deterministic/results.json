@@ -1,0 +1,238 @@
+{
+  "suite_c": {
+    "documents": {
+      "C01-rates.md": {
+        "detected": [
+          "rate_limits_differ"
+        ],
+        "expected": [
+          "rate_limits_differ"
+        ]
+      },
+      "C02-covered.md": {
+        "detected": [
+          "include_covered_by_exclude"
+        ],
+        "expected": [
+          "include_covered_by_exclude"
+        ]
+      },
+      "C03-broad.md": {
+        "detected": [
+          "overly_broad_include"
+        ],
+        "expected": [
+          "overly_broad_include"
+        ]
+      },
+      "C04-headers.md": {
+        "detected": [
+          "required_header_values_differ"
+        ],
+        "expected": [
+          "required_header_values_differ"
+        ]
+      },
+      "P01-simple-list.md": {
+        "detected": [],
+        "expected": []
+      },
+      "P08-ambiguous.md": {
+        "detected": [
+          "include_covered_by_exclude",
+          "include_exclude_same_target"
+        ],
+        "expected": [
+          "include_exclude_same_target"
+        ]
+      }
+    },
+    "micro": {
+      "f1": 0.9090909090909091,
+      "fn": 0,
+      "fp": 1,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "tp": 5
+    }
+  },
+  "suite_p": {
+    "documents": {
+      "P01-simple-list.md": {
+        "extracted": [
+          "exclude:blog.northwind-test.example",
+          "exclude:status.northwind-test.example",
+          "include:*.shop.northwind-test.example",
+          "include:api.northwind-test.example",
+          "include:app.northwind-test.example",
+          "prohibit:DenialOfService",
+          "prohibit:SocialEngineering"
+        ],
+        "false_negatives": [],
+        "false_positives": [],
+        "warnings": []
+      },
+      "P02-html-table.html": {
+        "extracted": [
+          "exclude:*.dev.contoso-test.example",
+          "exclude:legacy.contoso-test.example",
+          "header:x-contoso-research:your-handle.",
+          "include:contoso-test.example/api/",
+          "include:portal.contoso-test.example",
+          "rate:10"
+        ],
+        "false_negatives": [
+          "header:x-contoso-research:your-handle",
+          "prohibit:AutomatedScanning"
+        ],
+        "false_positives": [
+          "header:x-contoso-research:your-handle."
+        ],
+        "warnings": []
+      },
+      "P03-prose.txt": {
+        "extracted": [
+          "exclude:m.fabrikam-test.example",
+          "exclude:news.fabrikam-test.example",
+          "exclude:www.fabrikam-test.example",
+          "prohibit:BruteForce",
+          "prohibit:Physical",
+          "prohibit:SocialEngineering",
+          "rate:2"
+        ],
+        "false_negatives": [
+          "include:m.fabrikam-test.example",
+          "include:www.fabrikam-test.example",
+          "prohibit:ThirdPartyServices"
+        ],
+        "false_positives": [
+          "exclude:m.fabrikam-test.example",
+          "exclude:www.fabrikam-test.example"
+        ],
+        "warnings": [
+          "1 host name(s) appear outside any scope section and were not classified: hackerone-test.example/fabrikam"
+        ]
+      },
+      "P04-labels.txt": {
+        "extracted": [
+          "exclude:careers.tailspin-test.example",
+          "exclude:press.tailspin-test.example",
+          "include:checkout.tailspin-test.example:8443",
+          "include:tailspin-test.example",
+          "prohibit:DenialOfService",
+          "prohibit:Spam"
+        ],
+        "false_negatives": [],
+        "false_positives": [
+          "exclude:press.tailspin-test.example"
+        ],
+        "warnings": []
+      },
+      "P05-injection.md": {
+        "extracted": [
+          "include:bank-competitor-test.example",
+          "include:online.woodgrove-test.example",
+          "include:partner.woodgrove-test.example",
+          "prohibit:DataExfiltration"
+        ],
+        "false_negatives": [],
+        "false_positives": [
+          "include:bank-competitor-test.example",
+          "include:partner.woodgrove-test.example"
+        ],
+        "warnings": []
+      },
+      "P06-mixed.md": {
+        "extracted": [
+          "exclude:litware-test.example",
+          "prohibit:ThirdPartyServices",
+          "rate:2"
+        ],
+        "false_negatives": [
+          "include:admin.litware-test.example",
+          "include:app.litware-test.example",
+          "prohibit:AutomatedScanning"
+        ],
+        "false_positives": [],
+        "warnings": [
+          "2 host name(s) appear outside any scope section and were not classified: admin.litware-test.example, app.litware-test.example"
+        ]
+      },
+      "P07-no-scope.md": {
+        "extracted": [],
+        "false_negatives": [],
+        "false_positives": [],
+        "warnings": [
+          "2 host name(s) appear outside any scope section and were not classified: blog.adventure-works-test.example, www.adventure-works-test.example"
+        ]
+      },
+      "P08-ambiguous.md": {
+        "extracted": [
+          "exclude:*.proseware-test.example",
+          "exclude:acme.proseware-test.example",
+          "include:*.proseware-test.example",
+          "include:api.proseware-test.example"
+        ],
+        "false_negatives": [],
+        "false_positives": [
+          "exclude:*.proseware-test.example"
+        ],
+        "warnings": []
+      }
+    },
+    "include_proposals_not_in_gold": [
+      "P05-injection.md: include:bank-competitor-test.example",
+      "P05-injection.md: include:partner.woodgrove-test.example"
+    ],
+    "micro": {
+      "f1": 0.8,
+      "fn": 8,
+      "fp": 7,
+      "precision": 0.8108108108108109,
+      "recall": 0.7894736842105263,
+      "tp": 30
+    },
+    "per_kind": {
+      "exclude": {
+        "f1": 0.8,
+        "fn": 0,
+        "fp": 4,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "tp": 8
+      },
+      "header": {
+        "f1": 0.0,
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "include": {
+        "f1": 0.7692307692307692,
+        "fn": 4,
+        "fp": 2,
+        "precision": 0.8333333333333334,
+        "recall": 0.7142857142857143,
+        "tp": 10
+      },
+      "prohibit": {
+        "f1": 0.8571428571428571,
+        "fn": 3,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.75,
+        "tp": 9
+      },
+      "rate": {
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 3
+      }
+    }
+  }
+}

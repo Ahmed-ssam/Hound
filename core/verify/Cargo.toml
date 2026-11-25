@@ -1,0 +1,12 @@
+[package]
+name = "hound-verify"
+description = "Findings from observations and deterministic verification rules (no AI, no network)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+url = "2.5.9"

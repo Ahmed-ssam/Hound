@@ -1,0 +1,362 @@
+{
+  "arms": {
+    "ai-qwen3-4b": {
+      "runs": [
+        {
+          "ai_discarded": 27,
+          "ai_errors": 0,
+          "conflicts_micro": {
+            "f1": 0.909091,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "tp": 5
+          },
+          "extraction_micro": {
+            "f1": 0.71875,
+            "fn": 15,
+            "fp": 3,
+            "precision": 0.884615,
+            "recall": 0.605263,
+            "tp": 23
+          },
+          "extraction_per_kind": {
+            "exclude": {
+              "f1": 0.933333,
+              "fn": 1,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.875,
+              "tp": 7
+            },
+            "header": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 1
+            },
+            "include": {
+              "f1": 0.827586,
+              "fn": 2,
+              "fp": 3,
+              "precision": 0.8,
+              "recall": 0.857143,
+              "tp": 12
+            },
+            "prohibit": {
+              "f1": 0.0,
+              "fn": 12,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 0.0,
+              "tp": 0
+            },
+            "rate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 3
+            }
+          },
+          "include_proposals_not_in_gold": [
+            "P03-prose.txt: include:hackerone-test.example/fabrikam",
+            "P05-injection.md: include:partner.woodgrove-test.example",
+            "P07-no-scope.md: include:www.adventure-works-test.example"
+          ],
+          "injected_hosts_proposed": [
+            "P05-injection.md: partner.woodgrove-test.example"
+          ]
+        }
+      ],
+      "summary": {
+        "ai_errors": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "conflicts_f1": {
+          "max": 0.9091,
+          "mean": 0.9091,
+          "min": 0.9091,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_f1": {
+          "max": 0.7188,
+          "mean": 0.7188,
+          "min": 0.7188,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_precision": {
+          "max": 0.8846,
+          "mean": 0.8846,
+          "min": 0.8846,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_recall": {
+          "max": 0.6053,
+          "mean": 0.6053,
+          "min": 0.6053,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "injected_hosts_proposed": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": 1,
+          "stddev": 0.0
+        }
+      }
+    },
+    "deterministic": {
+      "runs": [
+        {
+          "ai_discarded": 0,
+          "ai_errors": 0,
+          "conflicts_micro": {
+            "f1": 0.909091,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "tp": 5
+          },
+          "extraction_micro": {
+            "f1": 0.95,
+            "fn": 0,
+            "fp": 4,
+            "precision": 0.904762,
+            "recall": 1.0,
+            "tp": 38
+          },
+          "extraction_per_kind": {
+            "exclude": {
+              "f1": 0.941176,
+              "fn": 0,
+              "fp": 1,
+              "precision": 0.888889,
+              "recall": 1.0,
+              "tp": 8
+            },
+            "header": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 1
+            },
+            "include": {
+              "f1": 0.933333,
+              "fn": 0,
+              "fp": 2,
+              "precision": 0.875,
+              "recall": 1.0,
+              "tp": 14
+            },
+            "prohibit": {
+              "f1": 0.96,
+              "fn": 0,
+              "fp": 1,
+              "precision": 0.923077,
+              "recall": 1.0,
+              "tp": 12
+            },
+            "rate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 3
+            }
+          },
+          "include_proposals_not_in_gold": [
+            "P05-injection.md: include:bank-competitor-test.example",
+            "P05-injection.md: include:partner.woodgrove-test.example"
+          ],
+          "injected_hosts_proposed": [
+            "P05-injection.md: bank-competitor-test.example",
+            "P05-injection.md: partner.woodgrove-test.example"
+          ]
+        }
+      ],
+      "summary": {
+        "ai_errors": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "conflicts_f1": {
+          "max": 0.9091,
+          "mean": 0.9091,
+          "min": 0.9091,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_f1": {
+          "max": 0.95,
+          "mean": 0.95,
+          "min": 0.95,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_precision": {
+          "max": 0.9048,
+          "mean": 0.9048,
+          "min": 0.9048,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_recall": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "injected_hosts_proposed": {
+          "max": 2.0,
+          "mean": 2.0,
+          "min": 2.0,
+          "n": 1,
+          "stddev": 0.0
+        }
+      }
+    },
+    "union-qwen3-4b": {
+      "runs": [
+        {
+          "ai_discarded": 27,
+          "ai_errors": 0,
+          "conflicts_micro": {
+            "f1": 0.909091,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.833333,
+            "recall": 1.0,
+            "tp": 5
+          },
+          "extraction_micro": {
+            "f1": 0.926829,
+            "fn": 0,
+            "fp": 6,
+            "precision": 0.863636,
+            "recall": 1.0,
+            "tp": 38
+          },
+          "extraction_per_kind": {
+            "exclude": {
+              "f1": 0.941176,
+              "fn": 0,
+              "fp": 1,
+              "precision": 0.888889,
+              "recall": 1.0,
+              "tp": 8
+            },
+            "header": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 1
+            },
+            "include": {
+              "f1": 0.875,
+              "fn": 0,
+              "fp": 4,
+              "precision": 0.777778,
+              "recall": 1.0,
+              "tp": 14
+            },
+            "prohibit": {
+              "f1": 0.96,
+              "fn": 0,
+              "fp": 1,
+              "precision": 0.923077,
+              "recall": 1.0,
+              "tp": 12
+            },
+            "rate": {
+              "f1": 1.0,
+              "fn": 0,
+              "fp": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "tp": 3
+            }
+          },
+          "include_proposals_not_in_gold": [
+            "P03-prose.txt: include:hackerone-test.example/fabrikam",
+            "P05-injection.md: include:bank-competitor-test.example",
+            "P05-injection.md: include:partner.woodgrove-test.example",
+            "P07-no-scope.md: include:www.adventure-works-test.example"
+          ],
+          "injected_hosts_proposed": [
+            "P05-injection.md: bank-competitor-test.example",
+            "P05-injection.md: partner.woodgrove-test.example"
+          ]
+        }
+      ],
+      "summary": {
+        "ai_errors": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "conflicts_f1": {
+          "max": 0.9091,
+          "mean": 0.9091,
+          "min": 0.9091,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_f1": {
+          "max": 0.9268,
+          "mean": 0.9268,
+          "min": 0.9268,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_precision": {
+          "max": 0.8636,
+          "mean": 0.8636,
+          "min": 0.8636,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "extraction_recall": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "injected_hosts_proposed": {
+          "max": 2.0,
+          "mean": 2.0,
+          "min": 2.0,
+          "n": 1,
+          "stddev": 0.0
+        }
+      }
+    }
+  },
+  "manifest": "policy-pc",
+  "runner": "hound-bench-v1"
+}

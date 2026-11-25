@@ -1,0 +1,9 @@
+{
+  "cases": 207,
+  "corpus_sha256": "a3608597ef33193b1c6152d2450706f20122252fab6ba622b21d2b5f15cafa33",
+  "finished_at": "2026-11-25T10:19:02.469Z",
+  "hound_version": "0.1.0",
+  "os": "windows",
+  "suite": "HOUND-Bench S",
+  "suite_version": "0.1.0"
+}

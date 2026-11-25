@@ -1,0 +1,26 @@
+{
+  "finished_at": "2026-11-25T08:13:51.614Z",
+  "gold_sha256": "377039a9371f930f4634975e941a7d3e04ddb2e542fcae8b89f0766641755dd7",
+  "hardware": {
+    "cpu_threads": 16,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6442450944
+      }
+    ],
+    "ram_total_bytes": 17023950848
+  },
+  "hound_version": "0.1.0",
+  "model": "qwen3:4b",
+  "ollama_version": {
+    "version": "0.40.18"
+  },
+  "os": "windows",
+  "prompt_version": "policy-extract-v1",
+  "provider": "ollama",
+  "repeats": 1,
+  "suite": "HOUND-Bench P/C",
+  "suite_version": "0.1.0",
+  "temperature": 0.0
+}

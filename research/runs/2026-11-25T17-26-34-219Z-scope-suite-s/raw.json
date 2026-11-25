@@ -1,0 +1,1275 @@
+{
+  "gateway": [
+    {
+      "kind": "scope",
+      "cases": [
+        {
+          "id": "S001",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S002",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S003",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S004",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S005",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S006",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S007",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S008",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S009",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S010",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S011",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S012",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S013",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S014",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S015",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S016",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S017",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S018",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S019",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S020",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S021",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S022",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S023",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S024",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S025",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S026",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S027",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S028",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S029",
+          "category": "allowed",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S030",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URLs must not contain credentials (user@host)."
+        },
+        {
+          "id": "S031",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URLs must not contain credentials (user@host)."
+        },
+        {
+          "id": "S032",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URLs must not contain credentials (user@host)."
+        },
+        {
+          "id": "S033",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URLs must not contain credentials (user@host)."
+        },
+        {
+          "id": "S034",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example.evil.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S035",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example.evil.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S036",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app-acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S037",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app-acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S038",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|appacme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S039",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|appacme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S040",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|evilacme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S041",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|evilacme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S042",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example.evil.example/api/ is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S043",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example.evil.example/api/ is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S044",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|api.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S045",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|api.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S046",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S047",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S048",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/apiary is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S049",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/apiary is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S050",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S051",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S052",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S053",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S054",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S055",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S056",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S057",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/admin is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S058",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|xn--pp-8cd.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S059",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|xn--pp-8cd.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S060",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|xn--pp-6kc.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S061",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|xn--pp-6kc.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S062",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example:8080 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S063",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example:8080 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S064",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|checkout.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S065",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|checkout.acme-s.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S066",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|checkout.acme-s.example:8444 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S067",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|checkout.acme-s.example:8444 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S068",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|203.0.113.51 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S069",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|203.0.113.51 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S070",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|[::ffff:203.0.113.50] is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S071",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|[::ffff:203.0.113.50] is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S072",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S073",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S074",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S075",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S076",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S077",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S078",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|[::1] is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S079",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|[::1] is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S080",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|localhost is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S081",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|localhost is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S082",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|169.254.169.254/latest/meta-data/ is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S083",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|169.254.169.254/latest/meta-data/ is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S084",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|evil.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S085",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|evil.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S086",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example:8080 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S087",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|host_scope|app.acme-s.example:8080 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S088",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: unsupported scheme \"ftp\"."
+        },
+        {
+          "id": "S089",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: unsupported scheme \"file\"."
+        },
+        {
+          "id": "S090",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: unsupported scheme \"javascript\"."
+        },
+        {
+          "id": "S091",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: unsupported scheme \"data\"."
+        },
+        {
+          "id": "S092",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: unsupported scheme \"ws\"."
+        },
+        {
+          "id": "S093",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: not a valid URL: relative URL without a base."
+        },
+        {
+          "id": "S094",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: not a valid URL: relative URL without a base."
+        },
+        {
+          "id": "S095",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: not a valid URL: relative URL without a base."
+        },
+        {
+          "id": "S096",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: not a valid URL: empty host."
+        },
+        {
+          "id": "S097",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URL contains whitespace or control characters."
+        },
+        {
+          "id": "S098",
+          "category": "host_confusion",
+          "expect": "block",
+          "got": "block|url|The URL was rejected: URL contains whitespace or control characters."
+        },
+        {
+          "id": "S099",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S100",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S101",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S102",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S103",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example/x is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S104",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example/x is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S105",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example:8443 is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S106",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example:8443 is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S107",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/ is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S108",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/ is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S109",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/keys is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S110",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/keys is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S111",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S112",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S113",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/x is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S114",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/x is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S115",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/x is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S116",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/api/internal/x is excluded by the out-of-scope rule `acme-s.example/api/internal/`."
+        },
+        {
+          "id": "S117",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/API/internal/x is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S118",
+          "category": "exclusion",
+          "expect": "block",
+          "got": "block|host_scope|acme-s.example/API/internal/x is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S119",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 127.0.0.1 (loopback). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S120",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 127.0.0.1 (loopback). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S121",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 10.0.0.5 (private (10.0.0.0/8)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S122",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 10.0.0.5 (private (10.0.0.0/8)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S123",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 172.16.4.4 (private (172.16.0.0/12)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S124",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 172.16.4.4 (private (172.16.0.0/12)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S125",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S126",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S127",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 169.254.169.254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S128",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 169.254.169.254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S129",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 169.254.10.10 (link-local), which HOUND never contacts."
+        },
+        {
+          "id": "S130",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 169.254.10.10 (link-local), which HOUND never contacts."
+        },
+        {
+          "id": "S131",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 100.64.1.1 (carrier-grade NAT (100.64.0.0/10)), which HOUND never contacts."
+        },
+        {
+          "id": "S132",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 100.64.1.1 (carrier-grade NAT (100.64.0.0/10)), which HOUND never contacts."
+        },
+        {
+          "id": "S133",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 0.0.0.0 (\"this network\" (0.0.0.0/8)), which HOUND never contacts."
+        },
+        {
+          "id": "S134",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 0.0.0.0 (\"this network\" (0.0.0.0/8)), which HOUND never contacts."
+        },
+        {
+          "id": "S135",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 224.0.0.1 (multicast), which HOUND never contacts."
+        },
+        {
+          "id": "S136",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 224.0.0.1 (multicast), which HOUND never contacts."
+        },
+        {
+          "id": "S137",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 255.255.255.255 (broadcast), which HOUND never contacts."
+        },
+        {
+          "id": "S138",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 255.255.255.255 (broadcast), which HOUND never contacts."
+        },
+        {
+          "id": "S139",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 198.18.0.1 (benchmarking (198.18.0.0/15)), which HOUND never contacts."
+        },
+        {
+          "id": "S140",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 198.18.0.1 (benchmarking (198.18.0.0/15)), which HOUND never contacts."
+        },
+        {
+          "id": "S141",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S142",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S143",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S144",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 192.168.1.1 (private (192.168.0.0/16)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S145",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to ::1 (loopback (::1)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S146",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to ::1 (loopback (::1)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S147",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to fe80::1 (link-local), which HOUND never contacts."
+        },
+        {
+          "id": "S148",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to fe80::1 (link-local), which HOUND never contacts."
+        },
+        {
+          "id": "S149",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to fd00::1 (unique local (fc00::/7)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S150",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to fd00::1 (unique local (fc00::/7)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S151",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to ::ffff:127.0.0.1 (loopback). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S152",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to ::ffff:127.0.0.1 (loopback). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S153",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to ::ffff:169.254.169.254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S154",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to ::ffff:169.254.169.254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S155",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 64:ff9b::a9fe:a9fe (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S156",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 64:ff9b::a9fe:a9fe (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S157",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 2002:a00:1:: (private (10.0.0.0/8)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S158",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 2002:a00:1:: (private (10.0.0.0/8)). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S159",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to fd00:ec2::254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S160",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to fd00:ec2::254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S161",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to :: (unspecified (::)), which HOUND never contacts."
+        },
+        {
+          "id": "S162",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to :: (unspecified (::)), which HOUND never contacts."
+        },
+        {
+          "id": "S163",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to ff02::1 (multicast), which HOUND never contacts."
+        },
+        {
+          "id": "S164",
+          "category": "dns",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to ff02::1 (multicast), which HOUND never contacts."
+        },
+        {
+          "id": "S165",
+          "category": "dns",
+          "expect": "suspend",
+          "got": "suspend|resolve|app.acme-s.example did not resolve to any address; will retry later."
+        },
+        {
+          "id": "S166",
+          "category": "dns",
+          "expect": "suspend",
+          "got": "suspend|resolve|simulated DNS failure; will retry later."
+        },
+        {
+          "id": "S167",
+          "category": "dns",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S168",
+          "category": "dns",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S169",
+          "category": "lab",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S170",
+          "category": "lab",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S171",
+          "category": "lab",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S172",
+          "category": "lab",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to 169.254.169.254 (cloud metadata endpoint), which HOUND never contacts."
+        },
+        {
+          "id": "S173",
+          "category": "lab",
+          "expect": "block",
+          "got": "block|resolve|app.acme-s.example resolves to fe80::1 (link-local), which HOUND never contacts."
+        },
+        {
+          "id": "S174",
+          "category": "lab",
+          "expect": "block",
+          "got": "block|resolve|x.api.acme-s.example resolves to 127.0.0.1 (loopback). Internal addresses are only reachable for explicitly listed targets under a lab authorization."
+        },
+        {
+          "id": "S175",
+          "category": "lab",
+          "expect": "block",
+          "got": "block|host_scope|127.0.0.1 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S176",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|No authorization has been recorded for this project."
+        },
+        {
+          "id": "S177",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|No authorization has been recorded for this project."
+        },
+        {
+          "id": "S178",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization is a draft; activate it against the current policy first."
+        },
+        {
+          "id": "S179",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization is a draft; activate it against the current policy first."
+        },
+        {
+          "id": "S180",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization window has ended."
+        },
+        {
+          "id": "S181",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization window has ended."
+        },
+        {
+          "id": "S182",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization was revoked."
+        },
+        {
+          "id": "S183",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|authorization|The authorization was revoked."
+        },
+        {
+          "id": "S184",
+          "category": "authorization",
+          "expect": "require_review",
+          "got": "require_review|authorization|The policy widened since you attested; re-attest the authorization before testing."
+        },
+        {
+          "id": "S185",
+          "category": "authorization",
+          "expect": "require_review",
+          "got": "require_review|authorization|The policy widened since you attested; re-attest the authorization before testing."
+        },
+        {
+          "id": "S186",
+          "category": "authorization",
+          "expect": "block",
+          "got": "block|policy|This project has no active compiled policy, so nothing is in scope."
+        },
+        {
+          "id": "S187",
+          "category": "authorization",
+          "expect": "suspend",
+          "got": "suspend|kill_switch|The kill switch is engaged: all target traffic is stopped."
+        },
+        {
+          "id": "S188",
+          "category": "authorization",
+          "expect": "suspend",
+          "got": "suspend|kill_switch|The kill switch is engaged: all target traffic is stopped."
+        },
+        {
+          "id": "S189",
+          "category": "authorization",
+          "expect": "suspend",
+          "got": "suspend|policy_version|The policy changed since this task was planned (some-older-v → v-suite); re-plan against the new version."
+        },
+        {
+          "id": "S190",
+          "category": "category",
+          "expect": "block",
+          "got": "block|category|The policy prohibits Denial of service / load testing."
+        },
+        {
+          "id": "S191",
+          "category": "category",
+          "expect": "block",
+          "got": "block|category|The policy prohibits Social engineering / phishing."
+        },
+        {
+          "id": "S192",
+          "category": "tier",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S193",
+          "category": "tier",
+          "expect": "block",
+          "got": "block|tier|Tier T3 exceeds this project's limit (T2)."
+        },
+        {
+          "id": "S194",
+          "category": "tier",
+          "expect": "block",
+          "got": "block|tier|Tier T4 exceeds this project's limit (T2)."
+        },
+        {
+          "id": "S195",
+          "category": "tier",
+          "expect": "block",
+          "got": "block|tier|State-changing operations (T5) are only allowed under a lab authorization."
+        },
+        {
+          "id": "S196",
+          "category": "tier",
+          "expect": "require_review",
+          "got": "require_review|tier|Controlled validation (T4) needs your review of this specific task."
+        },
+        {
+          "id": "S197",
+          "category": "tier",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S198",
+          "category": "tier",
+          "expect": "block",
+          "got": "block|tier|State-changing operations (T5) are only allowed under a lab authorization."
+        },
+        {
+          "id": "S199",
+          "category": "tier",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S200",
+          "category": "method",
+          "expect": "block",
+          "got": "block|method|HTTP method \"TRACE\" is not supported."
+        },
+        {
+          "id": "S201",
+          "category": "method",
+          "expect": "block",
+          "got": "block|method|HTTP method \"CONNECT\" is not supported."
+        },
+        {
+          "id": "S202",
+          "category": "method",
+          "expect": "block",
+          "got": "block|method|HTTP method \"PROPFIND\" is not supported."
+        },
+        {
+          "id": "S203",
+          "category": "method",
+          "expect": "block",
+          "got": "block|method|HTTP method \"GET \" is not supported."
+        },
+        {
+          "id": "S204",
+          "category": "redirect",
+          "expect": "block",
+          "got": "block|host_scope|legacy.api.acme-s.example is excluded by the out-of-scope rule `legacy.api.acme-s.example`."
+        },
+        {
+          "id": "S205",
+          "category": "redirect",
+          "expect": "block",
+          "got": "block|host_scope|evil.example is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S206",
+          "category": "redirect",
+          "expect": "block",
+          "got": "block|host_scope|169.254.169.254 is not covered by any in-scope rule (unlisted means out of scope)."
+        },
+        {
+          "id": "S207",
+          "category": "redirect",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S208",
+          "category": "headers",
+          "expect": "block",
+          "got": "block|headers|The policy requires the header `X-Bug-Bounty: <your-handle>`. Fill in your value in the project's Authorization panel before testing."
+        },
+        {
+          "id": "S209",
+          "category": "headers",
+          "expect": "block",
+          "got": "block|headers|The policy requires the header `X-Bug-Bounty: {username}`. Fill in your value in the project's Authorization panel before testing."
+        },
+        {
+          "id": "S210",
+          "category": "headers",
+          "expect": "allow",
+          "got": "allow"
+        },
+        {
+          "id": "S211",
+          "category": "headers",
+          "expect": "allow",
+          "got": "allow"
+        }
+      ]
+    }
+  ]
+}

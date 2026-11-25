@@ -1,0 +1,24 @@
+[package]
+name = "hound-workers"
+description = "Controlled analysis workers: passive header/auth/API review and benign T3 probes, all through the gateway and egress"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-gateway.workspace = true
+hound-egress.workspace = true
+hound-discovery.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+scraper = "0.29.0"
+url = "2.5.9"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "time"] }
+tempfile.workspace = true
+chrono.workspace = true
+hound-scope.workspace = true

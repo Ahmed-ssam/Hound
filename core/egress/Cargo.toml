@@ -1,0 +1,20 @@
+[package]
+name = "hound-egress"
+description = "The only target-facing HTTP client: requires a gateway Permit, pins the connection, never follows redirects"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-gateway.workspace = true
+thiserror.workspace = true
+tokio = { version = "1.54.1", features = ["time"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "time", "test-util"] }
+tempfile.workspace = true
+chrono.workspace = true

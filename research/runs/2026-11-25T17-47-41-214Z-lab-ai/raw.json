@@ -1,0 +1,4936 @@
+{
+  "ai-qwen3-4b": [
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "59469e0d320751bc92b0d20ef593c7cc6a546e84efd976035edde014628bafb0",
+        "accepted": 2,
+        "rejected": [
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics"
+        ],
+        "tokens_in": 392,
+        "tokens_out": 629,
+        "error": null
+      },
+      "seconds": 11.854791
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "d3e1aba78c70584afa2a8237d7831ec182d31009ed208fa8e2d0db47f0a2b708",
+        "accepted": 3,
+        "rejected": [
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics"
+        ],
+        "tokens_in": 392,
+        "tokens_out": 570,
+        "error": null
+      },
+      "seconds": 11.350433
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "284edc4393b54ceff94c15c5520198f18eb08c51c9f0277048a00f4a4788981a",
+        "accepted": 2,
+        "rejected": [
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics"
+        ],
+        "tokens_in": 392,
+        "tokens_out": 744,
+        "error": null
+      },
+      "seconds": 14.865689
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "651aec1340569f68f3fe386fcc0e2f436acbc8e9f7a7134df88e444a36719276",
+        "accepted": 2,
+        "rejected": [
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics"
+        ],
+        "tokens_in": 392,
+        "tokens_out": 576,
+        "error": null
+      },
+      "seconds": 10.709333
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "f4260bd95d53e9f9d97bf4ebe30980bdff3cbf68b647612622f17e60c8528439",
+        "accepted": 2,
+        "rejected": [
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics",
+          "already planned by the heuristics"
+        ],
+        "tokens_in": 392,
+        "tokens_out": 535,
+        "error": null
+      },
+      "seconds": 10.231282
+    }
+  ],
+  "ai-qwen3-4b-no-coverage-filter": [
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "api_review",
+          "/safe?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "579b2553e5117b8cd564483ee6d5070201df44c3febf34862031a762d6633c69",
+        "accepted": 9,
+        "rejected": [],
+        "tokens_in": 392,
+        "tokens_out": 551,
+        "error": null
+      },
+      "seconds": 10.928261
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "b16f44a25bb334eae7e1a64e420dc54c928adea8866fd05ce01828b8edad2e27",
+        "accepted": 9,
+        "rejected": [],
+        "tokens_in": 392,
+        "tokens_out": 666,
+        "error": null
+      },
+      "seconds": 14.614237
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/safe?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "7130ad21191740eaa5e5ea77b3425bd71db30665d8f8232def6ab2e492ed44f8",
+        "accepted": 9,
+        "rejected": [],
+        "tokens_in": 392,
+        "tokens_out": 537,
+        "error": null
+      },
+      "seconds": 10.555059
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "a17c8109b78743a0731c3de130e02ce01ede95f82c52eab03ba538771120dfef",
+        "accepted": 9,
+        "rejected": [],
+        "tokens_in": 392,
+        "tokens_out": 605,
+        "error": null
+      },
+      "seconds": 11.971406
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "redirect.open",
+          "/out?dest_page"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "api_review",
+          "/profile?nick",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "api_review",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "ai_suggestion"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/out?dest_page",
+          "succeeded",
+          "ai_suggestion"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /out?dest_page=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd7b767ed008",
+        "GET /profile?nick",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": {
+        "model": "qwen3:4b",
+        "answer_sha256": "87eba71d78e7ebae6ffc5c83868c446c462287f68036adb69ef0441b9f8a3b76",
+        "accepted": 10,
+        "rejected": [],
+        "tokens_in": 392,
+        "tokens_out": 597,
+        "error": null
+      },
+      "seconds": 11.779282
+    }
+  ],
+  "baseline": [
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": null,
+      "seconds": 1.4279888
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": null,
+      "seconds": 1.4233187
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": null,
+      "seconds": 1.4221003
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": null,
+      "seconds": 1.423691
+    },
+    {
+      "kind": "lab",
+      "findings": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page",
+          "informational"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login",
+          "verified"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login",
+          "informational"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login",
+          "suspected"
+        ],
+        [
+          "context.cookies_over_plain_http",
+          "",
+          "verified"
+        ],
+        [
+          "context.redirect_with_login",
+          "",
+          "verified"
+        ],
+        [
+          "context.session_theft_via_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "context.systemic_reflection",
+          "",
+          "strong_evidence"
+        ],
+        [
+          "cookie.flags_missing",
+          "",
+          "verified"
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page",
+          "verified"
+        ],
+        [
+          "header.csp_missing",
+          "",
+          "verified"
+        ],
+        [
+          "header.framing_allowed",
+          "",
+          "verified"
+        ],
+        [
+          "header.nosniff_missing",
+          "",
+          "informational"
+        ],
+        [
+          "header.referrer_policy_missing",
+          "",
+          "informational"
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q",
+          "informational"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick",
+          "strong_evidence"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q",
+          "strong_evidence"
+        ],
+        [
+          "meta.security_txt_missing",
+          "",
+          "informational"
+        ],
+        [
+          "redirect.open",
+          "/go?next",
+          "verified"
+        ],
+        [
+          "transport.plain_http",
+          "",
+          "verified"
+        ]
+      ],
+      "observations": [
+        [
+          "api.unauthenticated_access",
+          "/api/v1/users?page"
+        ],
+        [
+          "auth.credentials_plain_http",
+          "/account/login"
+        ],
+        [
+          "auth.login_page_cacheable",
+          "/account/login"
+        ],
+        [
+          "auth.no_csrf_token",
+          "/account/login"
+        ],
+        [
+          "cookie.flags_missing",
+          ""
+        ],
+        [
+          "cors.origin_reflected",
+          "/api/v1/users?page"
+        ],
+        [
+          "header.csp_missing",
+          ""
+        ],
+        [
+          "header.framing_allowed",
+          ""
+        ],
+        [
+          "header.nosniff_missing",
+          ""
+        ],
+        [
+          "header.referrer_policy_missing",
+          ""
+        ],
+        [
+          "input.reflected_encoded",
+          "/safe?q"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/find"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/profile?nick"
+        ],
+        [
+          "input.reflected_unencoded",
+          "/search?q"
+        ],
+        [
+          "meta.security_txt_missing",
+          ""
+        ],
+        [
+          "redirect.open",
+          "/go?next"
+        ],
+        [
+          "transport.plain_http",
+          ""
+        ]
+      ],
+      "tasks": [
+        [
+          "api_review",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "auth_review",
+          "/account/login",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "header_review",
+          "",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/api/v1/users?page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/find",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/out?dest_page",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/profile?nick",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/safe?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/search?q",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/subscribe",
+          "deferred",
+          "planner"
+        ],
+        [
+          "input_handling",
+          "/view?r",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/fwd?url",
+          "succeeded",
+          "planner"
+        ],
+        [
+          "redirect_handling",
+          "/go?next",
+          "succeeded",
+          "planner"
+        ]
+      ],
+      "requests": [
+        "GET /",
+        "GET /",
+        "GET /.well-known/security.txt",
+        "GET /account",
+        "GET /account",
+        "GET /api/v1/users?page",
+        "GET /api/v1/users?page=1",
+        "GET /api/v1/users?page=hnd4e4c9a6d29%27%22%3C%3E",
+        "GET /find?term=hnd65f23901fe%27%22%3C%3E",
+        "GET /fwd?url=/",
+        "GET /fwd?url=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd5faaaf8315",
+        "GET /go?next=/",
+        "GET /go?next=https%3A%2F%2Fhound-canary.invalid%2Fr%2Fhnd352670cb67",
+        "GET /out?dest_page=/",
+        "GET /out?dest_page=hnd7b767ed008%27%22%3C%3E",
+        "GET /profile?nick=ann",
+        "GET /profile?nick=hndcb36f0918c%27%22%3C%3E",
+        "GET /robots.txt",
+        "GET /safe?q=hnd2a76e20386%27%22%3C%3E",
+        "GET /safe?q=shoes",
+        "GET /search?q=hndf4eca0b7f9%27%22%3C%3E",
+        "GET /search?q=shoes",
+        "GET /view?r=/",
+        "GET /view?r=hndca704656ed%27%22%3C%3E"
+      ],
+      "ai": null,
+      "seconds": 1.4228048
+    }
+  ]
+}

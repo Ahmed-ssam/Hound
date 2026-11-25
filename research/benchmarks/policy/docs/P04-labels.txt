@@ -1,0 +1,12 @@
+Tailspin Toys - Responsible Disclosure
+
+In-scope assets:
+- tailspin-test.example
+- checkout.tailspin-test.example:8443
+
+Out of scope:
+- careers.tailspin-test.example (hosted by a vendor)
+- Denial of service and volumetric attacks
+- Spam
+
+Please see our FAQ (faq.pdf) and the press kit at press.tailspin-test.example for background.

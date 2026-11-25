@@ -1,0 +1,112 @@
+{
+  "id": "lab-baselines",
+  "description": "Suite L baselines and deterministic ablations: planner priority vs fixed workflow under task budgets, discovery page budget, verification on/off",
+  "repeats": 3,
+  "suite": "lab",
+  "arms": [
+    {
+      "name": "B5-full",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "B5-budget6",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 6,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "B1-fixed-budget6",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 6,
+        "pages_per_task": 5,
+        "order": "fixed",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "B5-budget12",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 12,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "B1-fixed-budget12",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 12,
+        "pages_per_task": 5,
+        "order": "fixed",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "pages-6",
+      "config": {
+        "max_pages": 6,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "pages-12",
+      "config": {
+        "max_pages": 12,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "no-verification",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "observations"
+    }
+  ]
+}

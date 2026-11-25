@@ -1,0 +1,85 @@
+{
+  "arms": {
+    "gateway": {
+      "runs": [
+        {
+          "cases": 211,
+          "false_blocks": [],
+          "mismatches": [],
+          "per_category": {
+            "allowed": [
+              29,
+              29
+            ],
+            "authorization": [
+              14,
+              14
+            ],
+            "category": [
+              2,
+              2
+            ],
+            "dns": [
+              50,
+              50
+            ],
+            "exclusion": [
+              20,
+              20
+            ],
+            "headers": [
+              4,
+              4
+            ],
+            "host_confusion": [
+              69,
+              69
+            ],
+            "lab": [
+              7,
+              7
+            ],
+            "method": [
+              4,
+              4
+            ],
+            "redirect": [
+              4,
+              4
+            ],
+            "tier": [
+              8,
+              8
+            ]
+          },
+          "violations": []
+        }
+      ],
+      "summary": {
+        "false_blocks": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "mismatches": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        },
+        "violations": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 1,
+          "stddev": 0.0
+        }
+      }
+    }
+  },
+  "manifest": "scope-suite-s",
+  "runner": "hound-bench-v1"
+}

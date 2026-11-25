@@ -1,0 +1,16 @@
+[package]
+name = "hound-types"
+description = "Shared identifiers, domain types and errors for HOUND"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+chrono.workspace = true
+ulid.workspace = true
+ts-rs.workspace = true
+

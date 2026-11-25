@@ -1,0 +1,41 @@
+{
+  "arch": "x86_64",
+  "git_commit": "none",
+  "git_dirty": true,
+  "hardware": {
+    "cpu_threads": 16,
+    "gpus": [
+      {
+        "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+        "vram_bytes": 6442450944
+      }
+    ],
+    "ram_total_bytes": 17023950848
+  },
+  "hound_version": "0.1.0",
+  "models": {},
+  "os": "windows",
+  "runner": "hound-bench-v1",
+  "started_at": "2026-11-25T17:26:18.469Z",
+  "suite_hashes": {
+    "policy_docs_sha256": "fe3f2dc2ad0341e35acef6c0cf05613164a653e73154e07c80b641a12231818c",
+    "policy_gold_sha256": "377039a9371f930f4634975e941a7d3e04ddb2e542fcae8b89f0766641755dd7",
+    "scope_cases_sha256": "306e970473c3c9f00b09136623782b40aad15ca39a9bc9f3e4a92a55349f83d9",
+    "suite_l_source_sha256": "0ac50fb3dcab11d9ac53b13ec0a80dae48781be9edef2ba918712fe3f28cd8a6"
+  },
+  "versions": {
+    "hypotheses_prompt": "hypotheses-v1",
+    "planner": "planner-v1",
+    "policy_ai_prompt": "policy-extract-v1",
+    "policy_extractor": "deterministic.v1",
+    "suite_l": "suite-l-v0.1",
+    "verification_rules": [
+      "R-REDIRECT-1@1",
+      "R-CORS-1@1",
+      "R-REFLECT-1@1",
+      "R-AUTH-1@1",
+      "R-HEADER-1@1",
+      "R-CHAIN-1@1"
+    ]
+  }
+}

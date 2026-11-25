@@ -1,0 +1,15 @@
+HOUND
+Copyright 2026 HOUND contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+HOUND includes third-party open-source components (Rust crates and npm
+packages) under their own licenses; see Cargo.lock and
+apps/desktop/package-lock.json for the complete list. Among them, the Public
+Suffix List data compiled into the `psl` crate is subject to the Mozilla Public
+License 2.0.
+
+The HOUND logo and the hero image are owned by the project owner and are not
+covered by the Apache License. They are distributed with HOUND by the owner;
+all other rights are reserved, so do not reuse them separately without
+permission.

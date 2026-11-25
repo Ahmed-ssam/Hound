@@ -1,0 +1,25 @@
+[package]
+name = "hound-policy"
+description = "Policy intelligence for HOUND: parsing, deterministic extraction, conflicts, compiler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-scope.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+tracing.workspace = true
+scraper = "0.29.0"
+regex = "1.13.2"
+url = "2.5.9"
+pdf-extract = "0.12.1"
+ego-tree = "0.11"
+
+[dev-dependencies]
+tempfile.workspace = true

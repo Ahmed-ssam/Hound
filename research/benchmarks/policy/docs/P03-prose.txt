@@ -1,0 +1,9 @@
+FABRIKAM SECURITY RESEARCH POLICY
+
+We welcome good-faith research on our customer platform at www.fabrikam-test.example and the mobile backend m.fabrikam-test.example, both of which are in scope. Our marketing site, news.fabrikam-test.example, is out of scope, as are any services hosted by third parties.
+
+Please do not attempt brute force or credential stuffing attacks against login forms. Phishing our staff or any other social engineering is not allowed. Physical attacks against our offices are forbidden.
+
+To protect availability we ask that you send no more than 120 requests per minute.
+
+Reports can be submitted through our platform page at https://hackerone-test.example/fabrikam.

@@ -1,0 +1,33 @@
+[package]
+name = "hound-bench"
+description = "HOUND-Bench runner: manifests, raw outputs, metrics from raw, and replay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-scope.workspace = true
+hound-gateway.workspace = true
+hound-policy.workspace = true
+hound-planner.workspace = true
+hound-verify.workspace = true
+hound-sysinfo.workspace = true
+hound-ai.workspace = true
+hound-suite-l = { path = "../suite-l" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rusqlite.workspace = true
+tempfile.workspace = true
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "time"] }
+
+[dev-dependencies]
+hound-orchestrator.workspace = true
+
+[[bin]]
+name = "hound-bench"
+path = "src/main.rs"

@@ -1,0 +1,47 @@
+{
+  "id": "lab-ai",
+  "description": "Suite L AI arm: local qwen3:4b hypotheses with and without the coverage filter (needs Ollama)",
+  "repeats": 5,
+  "suite": "lab",
+  "arms": [
+    {
+      "name": "baseline",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": null,
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "ai-qwen3-4b",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": "qwen3:4b",
+        "coverage_filter": true
+      },
+      "score_on": "findings"
+    },
+    {
+      "name": "ai-qwen3-4b-no-coverage-filter",
+      "config": {
+        "max_pages": 40,
+        "max_depth": 2,
+        "max_tasks": 200,
+        "pages_per_task": 5,
+        "order": "priority",
+        "ai_model": "qwen3:4b",
+        "coverage_filter": false
+      },
+      "score_on": "findings"
+    }
+  ]
+}

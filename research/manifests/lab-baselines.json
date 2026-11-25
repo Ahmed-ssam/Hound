@@ -1,0 +1,16 @@
+{
+  "id": "lab-baselines",
+  "description": "Suite L baselines and deterministic ablations: planner priority vs fixed workflow under task budgets, discovery page budget, verification on/off",
+  "suite": "lab",
+  "repeats": 3,
+  "arms": [
+    { "name": "B5-full", "config": {} },
+    { "name": "B5-budget6", "config": { "max_tasks": 6 } },
+    { "name": "B1-fixed-budget6", "config": { "max_tasks": 6, "order": "fixed" } },
+    { "name": "B5-budget12", "config": { "max_tasks": 12 } },
+    { "name": "B1-fixed-budget12", "config": { "max_tasks": 12, "order": "fixed" } },
+    { "name": "pages-6", "config": { "max_pages": 6 } },
+    { "name": "pages-12", "config": { "max_pages": 12 } },
+    { "name": "no-verification", "config": {}, "score_on": "observations" }
+  ]
+}

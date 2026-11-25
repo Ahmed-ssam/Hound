@@ -1,0 +1,12 @@
+[package]
+name = "hound-scope"
+description = "Scope target canonicalization and matching shared by the policy compiler and the enforcement gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+psl = "2.1.263"
+url = "2.5.9"

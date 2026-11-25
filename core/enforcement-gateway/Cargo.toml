@@ -1,0 +1,23 @@
+[package]
+name = "hound-gateway"
+description = "Policy Enforcement Gateway: the only component that can permit target-facing operations"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-scope.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+url = "2.5.9"
+tokio = { version = "1.54.1", features = ["net", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "time", "sync"] }
+serde.workspace = true
+chrono.workspace = true
+tempfile.workspace = true
+rusqlite.workspace = true

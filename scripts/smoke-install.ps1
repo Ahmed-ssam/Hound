@@ -1,0 +1,103 @@
+<#
+.SYNOPSIS
+  Install, launch and uninstall a HOUND installer, checking each step.
+
+.DESCRIPTION
+  Used for the local smoke test and for the clean-machine test (run it inside
+  Windows Sandbox or a fresh Windows 10/11 VM). It never needs administrator
+  rights for the NSIS installer (per-user install). Every check prints PASS or
+  FAIL; the script exits 1 if any check failed. A JSON report is written next
+  to the installer unless -ReportPath is given.
+
+.EXAMPLE
+  powershell -ExecutionPolicy Bypass -File scripts\smoke-install.ps1 -Installer dist-release\HOUND_0.1.0_x64-setup.exe
+#>
+param(
+    [Parameter(Mandatory = $true)][string]$Installer,
+    [string]$InstallDir = (Join-Path $env:TEMP "hound-smoke-$([guid]::NewGuid().ToString('N').Substring(0,8))"),
+    [string]$ReportPath = "",
+    [int]$LaunchTimeoutSeconds = 45,
+    [switch]$RemoveData
+)
+
+$ErrorActionPreference = "Stop"
+$results = [ordered]@{}
+$failed = $false
+function Check([string]$name, [bool]$ok, [string]$detail = "") {
+    $script:results[$name] = [ordered]@{ ok = $ok; detail = $detail }
+    if (-not $ok) { $script:failed = $true }
+    $tag = if ($ok) { "PASS" } else { "FAIL" }
+    Write-Output ("{0}  {1}{2}" -f $tag, $name, $(if ($detail) { " - $detail" } else { "" }))
+}
+
+$Installer = (Resolve-Path $Installer).Path
+$os = Get-CimInstance Win32_OperatingSystem
+Write-Output "HOUND install smoke test on $($os.Caption) $($os.Version) ($env:PROCESSOR_ARCHITECTURE)"
+Write-Output "Installer: $Installer"
+$hash = (Get-FileHash -Algorithm SHA256 $Installer).Hash.ToLower()
+Write-Output "SHA256:    $hash"
+
+$sums = Join-Path (Split-Path $Installer) "SHA256SUMS.txt"
+if (Test-Path $sums) {
+    $listed = (Get-Content $sums | Where-Object { $_ -match [regex]::Escape((Split-Path $Installer -Leaf)) }) -replace "\s+.*$", ""
+    Check "checksum matches SHA256SUMS.txt" ($listed -eq $hash) $listed
+}
+
+$webview = Get-ItemProperty -ErrorAction SilentlyContinue "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}", "HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}" | Select-Object -First 1
+Write-Output ("WebView2 before install: {0}" -f $(if ($webview) { $webview.pv } else { "not installed (the installer must bootstrap it)" }))
+
+# 1. Silent per-user install into a fresh directory.
+$sw = [Diagnostics.Stopwatch]::StartNew()
+$p = Start-Process -FilePath $Installer -ArgumentList "/S", "/D=$InstallDir" -PassThru -Wait
+Check "installer exit code 0" ($p.ExitCode -eq 0) "exit $($p.ExitCode), $([int]$sw.Elapsed.TotalSeconds)s"
+$exe = Get-ChildItem -Path $InstallDir -Filter *.exe -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch "uninstall" } | Select-Object -First 1
+Check "application installed" ($null -ne $exe) $(if ($exe) { $exe.FullName } else { $InstallDir })
+Check "uninstaller present" (Test-Path (Join-Path $InstallDir "uninstall.exe"))
+$shortcut = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "HOUND*.lnk" -ErrorAction SilentlyContinue | Select-Object -First 1
+Check "Start menu shortcut" ($null -ne $shortcut) $(if ($shortcut) { $shortcut.FullName } else { "" })
+
+# 2. Launch and wait for the main window.
+$dataDir = Join-Path $env:APPDATA "io.github.hound.desktop"
+$dbExisted = Test-Path (Join-Path $dataDir "hound.db")
+if ($exe) {
+    $app = Start-Process -FilePath $exe.FullName -PassThru
+    $title = ""
+    $deadline = (Get-Date).AddSeconds($LaunchTimeoutSeconds)
+    while ((Get-Date) -lt $deadline -and -not $app.HasExited) {
+        Start-Sleep -Milliseconds 500
+        $app.Refresh()
+        if ($app.MainWindowTitle) { $title = $app.MainWindowTitle; break }
+    }
+    Check "main window opened" ($title -eq "HOUND") $(if ($title) { "title '$title'" } else { "no window within $LaunchTimeoutSeconds s" })
+    Start-Sleep -Seconds 3
+    $app.Refresh()
+    Check "still running after 3 s" (-not $app.HasExited)
+    Check "database created or opened" (Test-Path (Join-Path $dataDir "hound.db")) $(if ($dbExisted) { "existing data folder (not a clean machine)" } else { "new data folder" })
+    $wv = Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Where-Object { $_.Parent.Id -eq $app.Id -or $_.Path -like "*EdgeWebView*" } | Select-Object -First 1
+    Check "WebView2 runtime running" ($null -ne $wv)
+    if (-not $app.HasExited) { $app.CloseMainWindow() | Out-Null; Start-Sleep -Seconds 2; if (-not $app.HasExited) { Stop-Process -Id $app.Id -Force } }
+}
+
+# 3. Silent uninstall.
+$un = Join-Path $InstallDir "uninstall.exe"
+if (Test-Path $un) {
+    Start-Process -FilePath $un -ArgumentList "/S" -Wait | Out-Null
+    $deadline = (Get-Date).AddSeconds(30)
+    while ((Get-Date) -lt $deadline -and (Get-ChildItem $InstallDir -Filter *.exe -ErrorAction SilentlyContinue)) { Start-Sleep -Milliseconds 500 }
+    Check "application removed" (-not (Get-ChildItem $InstallDir -Filter *.exe -ErrorAction SilentlyContinue))
+    $shortcut = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "HOUND*.lnk" -ErrorAction SilentlyContinue | Select-Object -First 1
+    Check "Start menu shortcut removed" ($null -eq $shortcut)
+}
+$dataLeft = Test-Path $dataDir
+Write-Output ("User data after uninstall: {0}" -f $(if ($dataLeft) { "kept at $dataDir (projects, evidence and settings are never deleted by the uninstaller)" } else { "none" }))
+if ($RemoveData -and $dataLeft -and -not $dbExisted) { Remove-Item -Recurse -Force $dataDir; Write-Output "Removed test data folder." }
+
+$report = [ordered]@{
+    os = "$($os.Caption) $($os.Version)"; arch = $env:PROCESSOR_ARCHITECTURE; installer = (Split-Path $Installer -Leaf)
+    sha256 = $hash; webview2_before = $(if ($webview) { $webview.pv } else { $null }); clean_data_folder = (-not $dbExisted)
+    checks = $results; passed = (-not $failed); at = (Get-Date).ToUniversalTime().ToString("o")
+}
+if (-not $ReportPath) { $ReportPath = Join-Path (Split-Path $Installer) ("smoke-windows-" + $os.BuildNumber + ".json") }
+$report | ConvertTo-Json -Depth 5 | Out-File -Encoding utf8 $ReportPath
+Write-Output "Report: $ReportPath"
+if ($failed) { Write-Output "RESULT: FAIL"; exit 1 } else { Write-Output "RESULT: PASS" }

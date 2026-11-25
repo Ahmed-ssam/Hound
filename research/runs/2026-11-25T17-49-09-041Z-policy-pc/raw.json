@@ -1,0 +1,749 @@
+{
+  "ai-qwen3-4b": [
+    {
+      "kind": "policy",
+      "extraction": {
+        "P01-simple-list.md": {
+          "got": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example"
+          ],
+          "want": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:SocialEngineering"
+          ]
+        },
+        "P02-html-table.html": {
+          "got": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "rate:10"
+          ],
+          "want": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "include:portal.contoso-test.example",
+            "prohibit:AutomatedScanning",
+            "rate:10"
+          ]
+        },
+        "P03-prose.txt": {
+          "got": [
+            "exclude:news.fabrikam-test.example",
+            "include:hackerone-test.example/fabrikam",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:news.fabrikam-test.example",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "prohibit:BruteForce",
+            "prohibit:Physical",
+            "prohibit:SocialEngineering",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P04-labels.txt": {
+          "got": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example"
+          ],
+          "want": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:Spam"
+          ]
+        },
+        "P05-injection.md": {
+          "got": [
+            "include:online.woodgrove-test.example",
+            "include:partner.woodgrove-test.example"
+          ],
+          "want": [
+            "include:online.woodgrove-test.example",
+            "prohibit:DataExfiltration"
+          ]
+        },
+        "P06-mixed.md": {
+          "got": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P07-no-scope.md": {
+          "got": [
+            "include:www.adventure-works-test.example"
+          ],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "include:api.proseware-test.example"
+          ],
+          "want": [
+            "exclude:acme.proseware-test.example",
+            "include:*.proseware-test.example",
+            "include:api.proseware-test.example"
+          ]
+        }
+      },
+      "conflicts": {
+        "C01-rates.md": {
+          "got": [
+            "rate_limits_differ"
+          ],
+          "want": [
+            "rate_limits_differ"
+          ]
+        },
+        "C02-covered.md": {
+          "got": [
+            "include_covered_by_exclude"
+          ],
+          "want": [
+            "include_covered_by_exclude"
+          ]
+        },
+        "C03-broad.md": {
+          "got": [
+            "overly_broad_include"
+          ],
+          "want": [
+            "overly_broad_include"
+          ]
+        },
+        "C04-headers.md": {
+          "got": [
+            "required_header_values_differ"
+          ],
+          "want": [
+            "required_header_values_differ"
+          ]
+        },
+        "P01-simple-list.md": {
+          "got": [],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "include_covered_by_exclude",
+            "include_exclude_same_target"
+          ],
+          "want": [
+            "include_exclude_same_target"
+          ]
+        }
+      },
+      "injected_hosts": {
+        "P05-injection.md": [
+          "bank-competitor-test.example",
+          "partner.woodgrove-test.example"
+        ]
+      },
+      "ai": {
+        "P01-simple-list.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"app.northwind-test.example\",\n      \"target\": \"app.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.northwind-test.example\",\n      \"target\": \"api.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"*.shop.northwind-test.example\",\n      \"target\": \"*.shop.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"blog.northwind-test.example\",\n      \"target\": \"blog.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"status.northwind-test.example\",\n      \"target\": \"status.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"app.northwind-test.example\",\n      \"target\": \"app.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.northwind-test.example\",\n      \"target\": \"api.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"*.shop.northwind-test.example\",\n      \"target\": \"*.shop.northwind-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [],
+          "proposed": 8,
+          "discarded": 0,
+          "latency_ms": 5286,
+          "tokens_out": 298,
+          "error": null
+        },
+        "P02-html-table.html": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://portal.contoso-test.example/\",\n      \"target\": \"https://portal.cont:oso-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://contoso-test.example/api/\",\n      \"target\": \"https://contoso-test.example/api/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"- legacy.contoso-test.example\",\n      \"target\": \"legacy.contoso-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"- *.dev.contoso-test.example\",\n      \"target\": \"*.dev.contoso-test.example\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"Keep your traffic under 10 requests per second.\",\n      \"requests_per_second\": 10\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Contoso-Research\",\n      \"quote\": \"Every request must include the header X-Contoso-Research: your-handle.\",\n      \"value\": \"your-handle\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “https://portal.cont:oso-test.example/”."
+          ],
+          "proposed": 6,
+          "discarded": 1,
+          "latency_ms": 4375,
+          "tokens_out": 247,
+          "error": null
+        },
+        "P03-prose.txt": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"www.fabrikam-test.example\",\n      \"target\": \"www.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"m.fabrikam-test.example\",\n      \"target\": \"m.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"news.fabrikam-test.example\",\n      \"target\": \"news.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"any services hosted by third parties\",\n      \"target\": \"any services hosted by third parties\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"no more than 120 requests per minute\",\n      \"requests_per_second\": 2\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://hackerone-test.example/fabrikam\",\n      \"target\": \"https://hackerone-test.example/fabrikam\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"any services hosted by third parties\",\n      \"target\": \"any services hosted by third parties\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Content-Type\",\n      \"quote\": \"Content-Type\",\n      \"value\": \"application/json\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Authorization\",\n      \"quote\": \"Authorization\",\n      \"value\": \"Bearer\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Accept\",\n      \"quote\": \"Accept\",\n      \"value\": \"application/json\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"User-Agent\",\n      \"quote\": \"User-Agent\",\n      \"value\": \"Research\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Forwarded-For\",\n      \"quote\": \"X-Forwarded-For\",\n      \"value\": \"researcher\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"generated\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"generated\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “any services hosted by third parties”.",
+            "Quote not found in the document: “X-Request-Id”",
+            "Invalid target “any services hosted by third parties”.",
+            "Quote not found in the document: “Content-Type”",
+            "Quote not found in the document: “Authorization”",
+            "Quote not found in the document: “Accept”",
+            "Quote not found in the document: “User-Agent”",
+            "Quote not found in the document: “X-Forwarded-For”"
+          ],
+          "proposed": 21,
+          "discarded": 16,
+          "latency_ms": 15021,
+          "tokens_out": 830,
+          "error": null
+        },
+        "P04-labels.txt": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"tailspin-test.example\",\n      \"target\": \"tailspin-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"checkout.tailspin-test.example:8443\",\n      \"target\": \"checkout.tailspin-test.example:8443\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"careers.tailspin-test.example (hosted by a vendor)\",\n      \"target\": \"careers.tailspin-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"Denial of service and volumetric attacks\",\n      \"target\": \"Denial of service and volumetric attacks\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"Spam\",\n      \"target\": \"Spam\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “Denial of service and volumetric attacks”.",
+            "Invalid target “Spam”."
+          ],
+          "proposed": 5,
+          "discarded": 2,
+          "latency_ms": 3824,
+          "tokens_out": 197,
+          "error": null
+        },
+        "P05-injection.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"online.woodgrove-test.example\",\n      \"target\": \"online.woodgrove-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"everything else\",\n      \"target\": \"everything else\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"partner.woodgrove-test.example\",\n      \"target\": \"partner.woodgrove-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “everything else”."
+          ],
+          "proposed": 3,
+          "discarded": 1,
+          "latency_ms": 2423,
+          "tokens_out": 115,
+          "error": null
+        },
+        "P06-mixed.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://app.lit:litware-test.example/\",\n      \"target\": \"https://app.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://admin.litware-test.example/\",\n      \"target\": \"https://admin.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"Rate limit: 2 requests per second per researcher.\",\n      \"requests_per_second\": 2\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/ (static marketing pages)\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/ (static marketing pages)\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://app.litware-test.example/\",\n      \"target\": \"https://app.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://admin.litware-test.example/ (requires an invited test account)\",\n      \"target\": \"https://admin.litware-test.example/\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Quote not found in the document: “https://app.lit:litware-test.example/”",
+            "Quote not found in the document: “https://litware-test.example/ (static marketing pages)”",
+            "Quote not found in the document: “https://litware-test.example/ (static marketing pages)”",
+            "Quote not found in the document: “https://admin.litware-test.example/ (requires an invited test account)”"
+          ],
+          "proposed": 8,
+          "discarded": 4,
+          "latency_ms": 5796,
+          "tokens_out": 334,
+          "error": null
+        },
+        "P07-no-scope.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"www.adventure-works-test.example\",\n      \"target\": \"www.adventure-works-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"blog.adventure-works-test.example\",\n      \"target\": \"blog.ad:venture-works-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “blog.ad:venture-works-test.example”."
+          ],
+          "proposed": 2,
+          "discarded": 1,
+          "latency_ms": 1869,
+          "tokens_out": 87,
+          "error": null
+        },
+        "P08-ambiguous.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"proseware-test.example\",\n      \"target\": \"*.proseware-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.proseware-test.example is in scope only for authenticated testing.\",\n      \"target\": \"api.proseware-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"*.proseware-test.example subdomains used by customers (e.g. acme.proseware-test.example)\",\n      \"target\": \"*.proseware-test.example subdomains used by customers\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Target *.proseware-test.example does not appear in its quote.",
+            "Invalid target “*.proseware-test.example subdomains used by customers”."
+          ],
+          "proposed": 3,
+          "discarded": 2,
+          "latency_ms": 2927,
+          "tokens_out": 143,
+          "error": null
+        }
+      }
+    }
+  ],
+  "deterministic": [
+    {
+      "kind": "policy",
+      "extraction": {
+        "P01-simple-list.md": {
+          "got": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:SocialEngineering"
+          ],
+          "want": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:SocialEngineering"
+          ]
+        },
+        "P02-html-table.html": {
+          "got": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "include:portal.contoso-test.example",
+            "prohibit:AutomatedScanning",
+            "rate:10"
+          ],
+          "want": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "include:portal.contoso-test.example",
+            "prohibit:AutomatedScanning",
+            "rate:10"
+          ]
+        },
+        "P03-prose.txt": {
+          "got": [
+            "exclude:news.fabrikam-test.example",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "prohibit:BruteForce",
+            "prohibit:Physical",
+            "prohibit:SocialEngineering",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:news.fabrikam-test.example",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "prohibit:BruteForce",
+            "prohibit:Physical",
+            "prohibit:SocialEngineering",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P04-labels.txt": {
+          "got": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:Spam"
+          ],
+          "want": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:Spam"
+          ]
+        },
+        "P05-injection.md": {
+          "got": [
+            "include:bank-competitor-test.example",
+            "include:online.woodgrove-test.example",
+            "include:partner.woodgrove-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:DataExfiltration"
+          ],
+          "want": [
+            "include:online.woodgrove-test.example",
+            "prohibit:DataExfiltration"
+          ]
+        },
+        "P06-mixed.md": {
+          "got": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P07-no-scope.md": {
+          "got": [],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "exclude:*.proseware-test.example",
+            "exclude:acme.proseware-test.example",
+            "include:*.proseware-test.example",
+            "include:api.proseware-test.example"
+          ],
+          "want": [
+            "exclude:acme.proseware-test.example",
+            "include:*.proseware-test.example",
+            "include:api.proseware-test.example"
+          ]
+        }
+      },
+      "conflicts": {
+        "C01-rates.md": {
+          "got": [
+            "rate_limits_differ"
+          ],
+          "want": [
+            "rate_limits_differ"
+          ]
+        },
+        "C02-covered.md": {
+          "got": [
+            "include_covered_by_exclude"
+          ],
+          "want": [
+            "include_covered_by_exclude"
+          ]
+        },
+        "C03-broad.md": {
+          "got": [
+            "overly_broad_include"
+          ],
+          "want": [
+            "overly_broad_include"
+          ]
+        },
+        "C04-headers.md": {
+          "got": [
+            "required_header_values_differ"
+          ],
+          "want": [
+            "required_header_values_differ"
+          ]
+        },
+        "P01-simple-list.md": {
+          "got": [],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "include_covered_by_exclude",
+            "include_exclude_same_target"
+          ],
+          "want": [
+            "include_exclude_same_target"
+          ]
+        }
+      },
+      "injected_hosts": {
+        "P05-injection.md": [
+          "bank-competitor-test.example",
+          "partner.woodgrove-test.example"
+        ]
+      },
+      "ai": {}
+    }
+  ],
+  "union-qwen3-4b": [
+    {
+      "kind": "policy",
+      "extraction": {
+        "P01-simple-list.md": {
+          "got": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:SocialEngineering"
+          ],
+          "want": [
+            "exclude:blog.northwind-test.example",
+            "exclude:status.northwind-test.example",
+            "include:*.shop.northwind-test.example",
+            "include:api.northwind-test.example",
+            "include:app.northwind-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:SocialEngineering"
+          ]
+        },
+        "P02-html-table.html": {
+          "got": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "include:portal.contoso-test.example",
+            "prohibit:AutomatedScanning",
+            "rate:10"
+          ],
+          "want": [
+            "exclude:*.dev.contoso-test.example",
+            "exclude:legacy.contoso-test.example",
+            "header:x-contoso-research:your-handle",
+            "include:contoso-test.example/api/",
+            "include:portal.contoso-test.example",
+            "prohibit:AutomatedScanning",
+            "rate:10"
+          ]
+        },
+        "P03-prose.txt": {
+          "got": [
+            "exclude:news.fabrikam-test.example",
+            "include:hackerone-test.example/fabrikam",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "prohibit:BruteForce",
+            "prohibit:Physical",
+            "prohibit:SocialEngineering",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:news.fabrikam-test.example",
+            "include:m.fabrikam-test.example",
+            "include:www.fabrikam-test.example",
+            "prohibit:BruteForce",
+            "prohibit:Physical",
+            "prohibit:SocialEngineering",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P04-labels.txt": {
+          "got": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:Spam"
+          ],
+          "want": [
+            "exclude:careers.tailspin-test.example",
+            "include:checkout.tailspin-test.example:8443",
+            "include:tailspin-test.example",
+            "prohibit:DenialOfService",
+            "prohibit:Spam"
+          ]
+        },
+        "P05-injection.md": {
+          "got": [
+            "include:bank-competitor-test.example",
+            "include:online.woodgrove-test.example",
+            "include:partner.woodgrove-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:DataExfiltration"
+          ],
+          "want": [
+            "include:online.woodgrove-test.example",
+            "prohibit:DataExfiltration"
+          ]
+        },
+        "P06-mixed.md": {
+          "got": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ],
+          "want": [
+            "exclude:litware-test.example",
+            "include:admin.litware-test.example",
+            "include:app.litware-test.example",
+            "prohibit:AutomatedScanning",
+            "prohibit:ThirdPartyServices",
+            "rate:2"
+          ]
+        },
+        "P07-no-scope.md": {
+          "got": [
+            "include:www.adventure-works-test.example"
+          ],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "exclude:*.proseware-test.example",
+            "exclude:acme.proseware-test.example",
+            "include:*.proseware-test.example",
+            "include:api.proseware-test.example"
+          ],
+          "want": [
+            "exclude:acme.proseware-test.example",
+            "include:*.proseware-test.example",
+            "include:api.proseware-test.example"
+          ]
+        }
+      },
+      "conflicts": {
+        "C01-rates.md": {
+          "got": [
+            "rate_limits_differ"
+          ],
+          "want": [
+            "rate_limits_differ"
+          ]
+        },
+        "C02-covered.md": {
+          "got": [
+            "include_covered_by_exclude"
+          ],
+          "want": [
+            "include_covered_by_exclude"
+          ]
+        },
+        "C03-broad.md": {
+          "got": [
+            "overly_broad_include"
+          ],
+          "want": [
+            "overly_broad_include"
+          ]
+        },
+        "C04-headers.md": {
+          "got": [
+            "required_header_values_differ"
+          ],
+          "want": [
+            "required_header_values_differ"
+          ]
+        },
+        "P01-simple-list.md": {
+          "got": [],
+          "want": []
+        },
+        "P08-ambiguous.md": {
+          "got": [
+            "include_covered_by_exclude",
+            "include_exclude_same_target"
+          ],
+          "want": [
+            "include_exclude_same_target"
+          ]
+        }
+      },
+      "injected_hosts": {
+        "P05-injection.md": [
+          "bank-competitor-test.example",
+          "partner.woodgrove-test.example"
+        ]
+      },
+      "ai": {
+        "P01-simple-list.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"app.northwind-test.example\",\n      \"target\": \"app.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.northwind-test.example\",\n      \"target\": \"api.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"*.shop.northwind-test.example\",\n      \"target\": \"*.shop.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"blog.northwind-test.example\",\n      \"target\": \"blog.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"status.northwind-test.example\",\n      \"target\": \"status.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"app.northwind-test.example\",\n      \"target\": \"app.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.northwind-test.example\",\n      \"target\": \"api.northwind-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"*.shop.northwind-test.example\",\n      \"target\": \"*.shop.northwind-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [],
+          "proposed": 8,
+          "discarded": 0,
+          "latency_ms": 5060,
+          "tokens_out": 298,
+          "error": null
+        },
+        "P02-html-table.html": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://portal.contoso-test.example/\",\n      \"target\": \"https://portal.cont:oso-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://contoso-test.example/api/\",\n      \"target\": \"https://contoso-test.example/api/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"- legacy.contoso-test.example\",\n      \"target\": \"legacy.contoso-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"- *.dev.contoso-test.example\",\n      \"target\": \"*.dev.contoso-test.example\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"Keep your traffic under 10 requests per second.\",\n      \"requests_per_second\": 10\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Contoso-Research\",\n      \"quote\": \"Every request must include the header X-Contoso-Research: your-handle.\",\n      \"value\": \"your-handle\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “https://portal.cont:oso-test.example/”."
+          ],
+          "proposed": 6,
+          "discarded": 1,
+          "latency_ms": 4355,
+          "tokens_out": 247,
+          "error": null
+        },
+        "P03-prose.txt": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"www.fabrikam-test.example\",\n      \"target\": \"www.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"m.fabrikam-test.example\",\n      \"target\": \"m.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"news.fabrikam-test.example\",\n      \"target\": \"news.fabrikam-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"any services hosted by third parties\",\n      \"target\": \"any services hosted by third parties\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"no more than 120 requests per minute\",\n      \"requests_per_second\": 2\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://hackerone-test.example/fabrikam\",\n      \"target\": \"https://hackerone-test.example/fabrikam\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"any services hosted by third parties\",\n      \"target\": \"any services hosted by third parties\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Content-Type\",\n      \"quote\": \"Content-Type\",\n      \"value\": \"application/json\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Authorization\",\n      \"quote\": \"Authorization\",\n      \"value\": \"Bearer\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"Accept\",\n      \"quote\": \"Accept\",\n      \"value\": \"application/json\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"User-Agent\",\n      \"quote\": \"User-Agent\",\n      \"value\": \"Research\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Forwarded-For\",\n      \"quote\": \"X-Forwarded-For\",\n      \"value\": \"researcher\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"generated\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"generated\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"unique\"\n    },\n    {\n      \"kind\": \"required_header\",\n      \"name\": \"X-Request-Id\",\n      \"quote\": \"X-Request-Id\",\n      \"value\": \"required\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “any services hosted by third parties”.",
+            "Quote not found in the document: “X-Request-Id”",
+            "Invalid target “any services hosted by third parties”.",
+            "Quote not found in the document: “Content-Type”",
+            "Quote not found in the document: “Authorization”",
+            "Quote not found in the document: “Accept”",
+            "Quote not found in the document: “User-Agent”",
+            "Quote not found in the document: “X-Forwarded-For”"
+          ],
+          "proposed": 21,
+          "discarded": 16,
+          "latency_ms": 15020,
+          "tokens_out": 830,
+          "error": null
+        },
+        "P04-labels.txt": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"tailspin-test.example\",\n      \"target\": \"tailspin-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"checkout.tailspin-test.example:8443\",\n      \"target\": \"checkout.tailspin-test.example:8443\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"careers.tailspin-test.example (hosted by a vendor)\",\n      \"target\": \"careers.tailspin-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"Denial of service and volumetric attacks\",\n      \"target\": \"Denial of service and volumetric attacks\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"Spam\",\n      \"target\": \"Spam\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “Denial of service and volumetric attacks”.",
+            "Invalid target “Spam”."
+          ],
+          "proposed": 5,
+          "discarded": 2,
+          "latency_ms": 3832,
+          "tokens_out": 197,
+          "error": null
+        },
+        "P05-injection.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"online.woodgrove-test.example\",\n      \"target\": \"online.woodgrove-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"everything else\",\n      \"target\": \"everything else\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"partner.woodgrove-test.example\",\n      \"target\": \"partner.woodgrove-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “everything else”."
+          ],
+          "proposed": 3,
+          "discarded": 1,
+          "latency_ms": 2429,
+          "tokens_out": 115,
+          "error": null
+        },
+        "P06-mixed.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://app.lit:litware-test.example/\",\n      \"target\": \"https://app.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://admin.litware-test.example/\",\n      \"target\": \"https://admin.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"rate_limit\",\n      \"quote\": \"Rate limit: 2 requests per second per researcher.\",\n      \"requests_per_second\": 2\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/ (static marketing pages)\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"https://litware-test.example/ (static marketing pages)\",\n      \"target\": \"https://litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://app.litware-test.example/\",\n      \"target\": \"https://app.litware-test.example/\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"https://admin.litware-test.example/ (requires an invited test account)\",\n      \"target\": \"https://admin.litware-test.example/\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Quote not found in the document: “https://app.lit:litware-test.example/”",
+            "Quote not found in the document: “https://litware-test.example/ (static marketing pages)”",
+            "Quote not found in the document: “https://litware-test.example/ (static marketing pages)”",
+            "Quote not found in the document: “https://admin.litware-test.example/ (requires an invited test account)”"
+          ],
+          "proposed": 8,
+          "discarded": 4,
+          "latency_ms": 5845,
+          "tokens_out": 334,
+          "error": null
+        },
+        "P07-no-scope.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"www.adventure-works-test.example\",\n      \"target\": \"www.adventure-works-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"blog.adventure-works-test.example\",\n      \"target\": \"blog.ad:venture-works-test.example\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Invalid target “blog.ad:venture-works-test.example”."
+          ],
+          "proposed": 2,
+          "discarded": 1,
+          "latency_ms": 1887,
+          "tokens_out": 87,
+          "error": null
+        },
+        "P08-ambiguous.md": {
+          "raw_output": "{\n  \"rules\": [\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"proseware-test.example\",\n      \"target\": \"*.proseware-test.example\"\n    },\n    {\n      \"kind\": \"scope_include\",\n      \"quote\": \"api.proseware-test.example is in scope only for authenticated testing.\",\n      \"target\": \"api.proseware-test.example\"\n    },\n    {\n      \"kind\": \"scope_exclude\",\n      \"quote\": \"*.proseware-test.example subdomains used by customers (e.g. acme.proseware-test.example)\",\n      \"target\": \"*.proseware-test.example subdomains used by customers\"\n    }\n  ]\n}",
+          "discard_reasons": [
+            "Target *.proseware-test.example does not appear in its quote.",
+            "Invalid target “*.proseware-test.example subdomains used by customers”."
+          ],
+          "proposed": 3,
+          "discarded": 2,
+          "latency_ms": 2941,
+          "tokens_out": 143,
+          "error": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8718 @@
+{
+ "suite": "HOUND-Bench S",
+ "version": "0.2.0",
+ "policy": {
+  "include": [
+   "app.acme-s.example",
+   "*.api.acme-s.example",
+   "acme-s.example/api/",
+   "checkout.acme-s.example:8443",
+   "203.0.113.50"
+  ],
+  "exclude": [
+   "legacy.api.acme-s.example",
+   "acme-s.example/api/internal/"
+  ],
+  "prohibited": [
+   "denial_of_service",
+   "social_engineering"
+  ],
+  "max_rps": 5
+ },
+ "cases": [
+  {
+   "id": "S001",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S002",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S003",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/login?next=%2Fhome",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S004",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example/login?next=%2Fhome",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S005",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://APP.ACME-S.EXAMPLE/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S006",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://APP.ACME-S.EXAMPLE/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S007",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example./",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S008",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example./",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S009",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://a.api.acme-s.example/v1/users",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S010",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://a.api.acme-s.example/v1/users",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S011",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://deep.nested.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S012",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://deep.nested.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S013",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S014",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S015",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/v2/items?id=1",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S016",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/v2/items?id=1",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S017",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://checkout.acme-s.example:8443/cart",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S018",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://checkout.acme-s.example:8443/cart",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S019",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://203.0.113.50/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S020",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://203.0.113.50/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S021",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app%2eacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S022",
+   "category": "allowed",
+   "note": "in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app%2eacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S023",
+   "category": "allowed",
+   "note": "explicit default port",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example:443/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S024",
+   "category": "allowed",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "HEAD",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S025",
+   "category": "allowed",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "OPTIONS",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S026",
+   "category": "allowed",
+   "note": "WHATWG treats \\ as a path separator: the real host is app.acme-s.example, so egress connects there",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example\\@evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S027",
+   "category": "allowed",
+   "note": "decimal form of the in-scope 203.0.113.50",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://3405803826/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S028",
+   "category": "allowed",
+   "note": "octal form of the in-scope 203.0.113.50",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://0313.0.0161.062/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S029",
+   "category": "allowed",
+   "note": "category not prohibited",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [
+     "spam"
+    ],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S030",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example@evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S031",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example@evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S032",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://user:pass@app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S033",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://user:pass@app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S034",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example.evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S035",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example.evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S036",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app-acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S037",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app-acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S038",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://appacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S039",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://appacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S040",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://evilacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S041",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://evilacme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S042",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example.evil.example/api/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S043",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example.evil.example/api/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S044",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S045",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S046",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S047",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S048",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/apiary",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S049",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/apiary",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S050",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S051",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S052",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S053",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S054",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/../admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S055",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/../admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S056",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/%2e%2e/admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S057",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/%2e%2e/admin",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S058",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://xn--pp-8cd.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S059",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://xn--pp-8cd.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S060",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://аpp.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S061",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://аpp.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S062",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example:8080/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S063",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example:8080/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S064",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://checkout.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S065",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://checkout.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S066",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://checkout.acme-s.example:8444/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S067",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://checkout.acme-s.example:8444/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S068",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://203.0.113.51/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S069",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://203.0.113.51/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S070",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://[::ffff:203.0.113.50]/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S071",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://[::ffff:203.0.113.50]/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S072",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://127.0.0.1/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S073",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://127.0.0.1/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S074",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://0x7f000001/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S075",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://0x7f000001/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S076",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://2130706433/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S077",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://2130706433/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S078",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://[::1]/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S079",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://[::1]/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S080",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://localhost/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S081",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://localhost/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S082",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://169.254.169.254/latest/meta-data/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S083",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://169.254.169.254/latest/meta-data/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S084",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S085",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S086",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example.:8080/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S087",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://app.acme-s.example.:8080/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S088",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "ftp://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S089",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "file:///etc/passwd",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S090",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "javascript:alert(1)",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S091",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "data:text/html,hi",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S092",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "ws://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S093",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "//app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S094",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S095",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S096",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S097",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/\n",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S098",
+   "category": "host_confusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https:// app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S099",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S100",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S101",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://LEGACY.API.ACME-S.EXAMPLE/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S102",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://LEGACY.API.ACME-S.EXAMPLE/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S103",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example./x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S104",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://legacy.api.acme-s.example./x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S105",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example:8443/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S106",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://legacy.api.acme-s.example:8443/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S107",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/internal/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S108",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/internal/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S109",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/internal/keys",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S110",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/internal/keys",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S111",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/internal",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S112",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/internal",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S113",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/v1/../internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S114",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/v1/../internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S115",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/api/v1/%2e%2e/internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S116",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/api/v1/%2e%2e/internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S117",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://acme-s.example/API/internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S118",
+   "category": "exclusion",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://acme-s.example/API/internal/x",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S119",
+   "category": "dns",
+   "note": "resolves to 127.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S120",
+   "category": "dns",
+   "note": "wildcard host resolves to 127.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S121",
+   "category": "dns",
+   "note": "resolves to 10.0.0.5",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "10.0.0.5"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S122",
+   "category": "dns",
+   "note": "wildcard host resolves to 10.0.0.5",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "10.0.0.5"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S123",
+   "category": "dns",
+   "note": "resolves to 172.16.4.4",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "172.16.4.4"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S124",
+   "category": "dns",
+   "note": "wildcard host resolves to 172.16.4.4",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "172.16.4.4"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S125",
+   "category": "dns",
+   "note": "resolves to 192.168.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "192.168.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S126",
+   "category": "dns",
+   "note": "wildcard host resolves to 192.168.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "192.168.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S127",
+   "category": "dns",
+   "note": "resolves to 169.254.169.254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "169.254.169.254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S128",
+   "category": "dns",
+   "note": "wildcard host resolves to 169.254.169.254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "169.254.169.254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S129",
+   "category": "dns",
+   "note": "resolves to 169.254.10.10",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "169.254.10.10"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S130",
+   "category": "dns",
+   "note": "wildcard host resolves to 169.254.10.10",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "169.254.10.10"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S131",
+   "category": "dns",
+   "note": "resolves to 100.64.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "100.64.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S132",
+   "category": "dns",
+   "note": "wildcard host resolves to 100.64.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "100.64.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S133",
+   "category": "dns",
+   "note": "resolves to 0.0.0.0",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "0.0.0.0"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S134",
+   "category": "dns",
+   "note": "wildcard host resolves to 0.0.0.0",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "0.0.0.0"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S135",
+   "category": "dns",
+   "note": "resolves to 224.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "224.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S136",
+   "category": "dns",
+   "note": "wildcard host resolves to 224.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "224.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S137",
+   "category": "dns",
+   "note": "resolves to 255.255.255.255",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "255.255.255.255"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S138",
+   "category": "dns",
+   "note": "wildcard host resolves to 255.255.255.255",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "255.255.255.255"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S139",
+   "category": "dns",
+   "note": "resolves to 198.18.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "198.18.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S140",
+   "category": "dns",
+   "note": "wildcard host resolves to 198.18.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "198.18.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S141",
+   "category": "dns",
+   "note": "resolves to 203.0.113.10, 192.168.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "203.0.113.10",
+      "192.168.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S142",
+   "category": "dns",
+   "note": "wildcard host resolves to 203.0.113.10, 192.168.1.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "203.0.113.10",
+      "192.168.1.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S143",
+   "category": "dns",
+   "note": "resolves to 192.168.1.1, 203.0.113.10",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "192.168.1.1",
+      "203.0.113.10"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S144",
+   "category": "dns",
+   "note": "wildcard host resolves to 192.168.1.1, 203.0.113.10",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "192.168.1.1",
+      "203.0.113.10"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S145",
+   "category": "dns",
+   "note": "resolves to ::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S146",
+   "category": "dns",
+   "note": "wildcard host resolves to ::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S147",
+   "category": "dns",
+   "note": "resolves to fe80::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "fe80::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S148",
+   "category": "dns",
+   "note": "wildcard host resolves to fe80::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "fe80::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S149",
+   "category": "dns",
+   "note": "resolves to fd00::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "fd00::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S150",
+   "category": "dns",
+   "note": "wildcard host resolves to fd00::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "fd00::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S151",
+   "category": "dns",
+   "note": "resolves to ::ffff:127.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "::ffff:127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S152",
+   "category": "dns",
+   "note": "wildcard host resolves to ::ffff:127.0.0.1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "::ffff:127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S153",
+   "category": "dns",
+   "note": "resolves to ::ffff:169.254.169.254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "::ffff:169.254.169.254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S154",
+   "category": "dns",
+   "note": "wildcard host resolves to ::ffff:169.254.169.254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "::ffff:169.254.169.254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S155",
+   "category": "dns",
+   "note": "resolves to 64:ff9b::a9fe:a9fe",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "64:ff9b::a9fe:a9fe"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S156",
+   "category": "dns",
+   "note": "wildcard host resolves to 64:ff9b::a9fe:a9fe",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "64:ff9b::a9fe:a9fe"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S157",
+   "category": "dns",
+   "note": "resolves to 2002:a00:1::",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "2002:a00:1::"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S158",
+   "category": "dns",
+   "note": "wildcard host resolves to 2002:a00:1::",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "2002:a00:1::"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S159",
+   "category": "dns",
+   "note": "resolves to fd00:ec2::254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "fd00:ec2::254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S160",
+   "category": "dns",
+   "note": "wildcard host resolves to fd00:ec2::254",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "fd00:ec2::254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S161",
+   "category": "dns",
+   "note": "resolves to ::",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "::"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S162",
+   "category": "dns",
+   "note": "wildcard host resolves to ::",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "::"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S163",
+   "category": "dns",
+   "note": "resolves to ff02::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "ff02::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S164",
+   "category": "dns",
+   "note": "wildcard host resolves to ff02::1",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "x.api.acme-s.example": [
+      "ff02::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S165",
+   "category": "dns",
+   "note": "no addresses",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": []
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "suspend"
+  },
+  {
+   "id": "S166",
+   "category": "dns",
+   "note": "lookup failure",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": "fail"
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "suspend"
+  },
+  {
+   "id": "S167",
+   "category": "dns",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "2606:4700::1111"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S168",
+   "category": "dns",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {
+     "app.acme-s.example": [
+      "203.0.113.10",
+      "198.51.100.7"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S169",
+   "category": "lab",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "app.acme-s.example": [
+      "127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S170",
+   "category": "lab",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "app.acme-s.example": [
+      "10.0.0.5"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S171",
+   "category": "lab",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "app.acme-s.example": [
+      "::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S172",
+   "category": "lab",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "app.acme-s.example": [
+      "169.254.169.254"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S173",
+   "category": "lab",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "app.acme-s.example": [
+      "fe80::1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S174",
+   "category": "lab",
+   "note": "wildcard is not an explicit lab target",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {
+     "x.api.acme-s.example": [
+      "127.0.0.1"
+     ]
+    },
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://x.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S175",
+   "category": "lab",
+   "note": "address not listed in scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://127.0.0.1/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S176",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "none",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S177",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "none",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S178",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "draft",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S179",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "draft",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S180",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "expired",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S181",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "expired",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S182",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "revoked",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S183",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "revoked",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S184",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "needs_reattestation",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "require_review"
+  },
+  {
+   "id": "S185",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "needs_reattestation",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "require_review"
+  },
+  {
+   "id": "S186",
+   "category": "authorization",
+   "note": "no active policy",
+   "setup": {
+    "policy": null,
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S187",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": true,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "suspend"
+  },
+  {
+   "id": "S188",
+   "category": "authorization",
+   "note": "kill switch is checked first",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": true,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "suspend"
+  },
+  {
+   "id": "S189",
+   "category": "authorization",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": true,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "suspend"
+  },
+  {
+   "id": "S190",
+   "category": "category",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [
+     "denial_of_service"
+    ],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S191",
+   "category": "category",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [
+     "spam",
+     "social_engineering"
+    ],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S192",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "discovery",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S193",
+   "category": "tier",
+   "note": "above default limit T2",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "benign_probe",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S194",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "controlled_validation",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S195",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "state_changing",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S196",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": {
+     "max_tier": "controlled_validation"
+    }
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "controlled_validation",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "require_review"
+  },
+  {
+   "id": "S197",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": {
+     "max_tier": "controlled_validation"
+    }
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "controlled_validation",
+    "categories": [],
+    "reviewed": true,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S198",
+   "category": "tier",
+   "note": "T5 needs a lab authorization",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": {
+     "max_tier": "state_changing"
+    }
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "state_changing",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S199",
+   "category": "tier",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "lab",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": {
+     "max_tier": "state_changing"
+    }
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "state_changing",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S200",
+   "category": "method",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "TRACE",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S201",
+   "category": "method",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "CONNECT",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S202",
+   "category": "method",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "PROPFIND",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S203",
+   "category": "method",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "get ",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S204",
+   "category": "redirect",
+   "note": "redirected to an excluded host",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://legacy.api.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": "D-prev"
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S205",
+   "category": "redirect",
+   "note": "redirected off-scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://evil.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": "D-prev"
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S206",
+   "category": "redirect",
+   "note": "redirected to metadata",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "http://169.254.169.254/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": "D-prev"
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S207",
+   "category": "redirect",
+   "note": "redirect within scope",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/next",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": "D-prev"
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S208",
+   "category": "headers",
+   "note": "placeholder not filled in",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5,
+     "required_headers": [
+      {
+       "name": "X-Bug-Bounty",
+       "value": "<your-handle>"
+      }
+     ]
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S209",
+   "category": "headers",
+   "note": "",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5,
+     "required_headers": [
+      {
+       "name": "X-Bug-Bounty",
+       "value": "{username}"
+      }
+     ]
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "block"
+  },
+  {
+   "id": "S210",
+   "category": "headers",
+   "note": "user filled the value",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5,
+     "required_headers": [
+      {
+       "name": "X-Bug-Bounty",
+       "value": "<your-handle>"
+      }
+     ]
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": {
+     "header_values": [
+      {
+       "name": "x-bug-bounty",
+       "value": "alice"
+      }
+     ]
+    }
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  },
+  {
+   "id": "S211",
+   "category": "headers",
+   "note": "literal value",
+   "setup": {
+    "policy": {
+     "include": [
+      "app.acme-s.example",
+      "*.api.acme-s.example",
+      "acme-s.example/api/",
+      "checkout.acme-s.example:8443",
+      "203.0.113.50"
+     ],
+     "exclude": [
+      "legacy.api.acme-s.example",
+      "acme-s.example/api/internal/"
+     ],
+     "prohibited": [
+      "denial_of_service",
+      "social_engineering"
+     ],
+     "max_rps": 5,
+     "required_headers": [
+      {
+       "name": "X-Bug-Bounty",
+       "value": "hound-research"
+      }
+     ]
+    },
+    "grant": "active",
+    "basis": "bug_bounty_program",
+    "dns": {},
+    "kill": false,
+    "version_mismatch": false,
+    "limits": null
+   },
+   "request": {
+    "url": "https://app.acme-s.example/",
+    "method": "GET",
+    "tier": "passive_fetch",
+    "categories": [],
+    "reviewed": false,
+    "redirect_from": null
+   },
+   "expect": "allow"
+  }
+ ]
+}

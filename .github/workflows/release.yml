@@ -1,0 +1,89 @@
+name: Release
+
+# Builds Windows installers from a version tag, runs every check first,
+# publishes SHA-256 checksums and GitHub build-provenance attestations, and
+# creates a DRAFT release. A person reviews and publishes the draft.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Build, verify and draft release (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write      # create the draft release
+      id-token: write      # sign build-provenance attestations
+      attestations: write
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: apps/desktop
+        run: npm ci
+
+      - name: Tag matches app version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          $v = (Get-Content apps/desktop/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "tag ${{ github.ref_name }} does not match tauri.conf.json version $v" }
+
+      - name: Checks (same as CI)
+        run: |
+          cargo fmt --all -- --check
+          node scripts/check-deps.mjs
+          Push-Location apps/desktop; npm run build; Pop-Location
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo test --workspace --locked
+          Push-Location apps/desktop; npm test; Pop-Location
+
+      - name: Build installers (NSIS and MSI)
+        working-directory: apps/desktop
+        run: npm run tauri build
+
+      - name: Checksums and provenance record
+        run: node scripts/release-artifacts.mjs dist-release
+
+      - name: Install smoke test (per-user NSIS install, launch, uninstall)
+        run: |
+          $setup = Get-ChildItem dist-release -Filter *-setup.exe | Select-Object -First 1
+          ./scripts/smoke-install.ps1 -Installer $setup.FullName -RemoveData
+
+      - name: Build-provenance attestations
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            dist-release/*.exe
+            dist-release/*.msi
+
+      - name: Draft release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: true
+          files: |
+            dist-release/*.exe
+            dist-release/*.msi
+            dist-release/SHA256SUMS.txt
+            dist-release/provenance.json
+            dist-release/smoke-*.json
+          body_path: docs/release/RELEASE_NOTES.md

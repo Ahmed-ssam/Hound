@@ -1,0 +1,18 @@
+/target/
+node_modules/
+apps/desktop/dist/
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Release artifacts (built locally or in CI)
+dist-release/

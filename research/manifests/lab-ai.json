@@ -1,0 +1,11 @@
+{
+  "id": "lab-ai",
+  "description": "Suite L AI arm: local qwen3:4b hypotheses with and without the coverage filter (needs Ollama)",
+  "suite": "lab",
+  "repeats": 5,
+  "arms": [
+    { "name": "baseline", "config": {} },
+    { "name": "ai-qwen3-4b", "config": { "ai_model": "qwen3:4b" } },
+    { "name": "ai-qwen3-4b-no-coverage-filter", "config": { "ai_model": "qwen3:4b", "coverage_filter": false } }
+  ]
+}

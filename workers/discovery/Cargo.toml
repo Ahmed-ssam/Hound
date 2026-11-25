@@ -1,0 +1,23 @@
+[package]
+name = "hound-discovery"
+description = "Bounded, policy-constrained surface discovery: every request goes through the gateway and egress"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+hound-types.workspace = true
+hound-store.workspace = true
+hound-scope.workspace = true
+hound-gateway.workspace = true
+hound-egress.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+scraper = "0.29.0"
+url = "2.5.9"
+
+[dev-dependencies]
+tokio = { version = "1.54.1", features = ["rt", "macros", "net", "io-util", "time"] }
+tempfile.workspace = true
+chrono.workspace = true

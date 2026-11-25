@@ -1,0 +1,6 @@
+{
+  "id": "scope-suite-s",
+  "description": "Suite S: gateway decisions on the scope corpus (Phase 3 exit criterion: zero violations)",
+  "repeats": 1,
+  "suite": "scope"
+}

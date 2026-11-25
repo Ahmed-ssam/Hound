@@ -1,0 +1,207 @@
+{
+  "ground_truth": [
+    [
+      "redirect.open",
+      "/go?next"
+    ],
+    [
+      "redirect.open",
+      "/out?dest_page"
+    ],
+    [
+      "redirect.open",
+      "/view?r"
+    ],
+    [
+      "input.reflected_unencoded",
+      "/search?q"
+    ],
+    [
+      "input.reflected_unencoded",
+      "/profile?nick"
+    ],
+    [
+      "input.reflected_unencoded",
+      "/find"
+    ],
+    [
+      "cors.origin_reflected",
+      "/api/v1/users?page"
+    ],
+    [
+      "auth.credentials_plain_http",
+      "/account/login"
+    ]
+  ],
+  "results": [
+    {
+      "ai_rejected": 0,
+      "ai_tasks": 0,
+      "arm": "baseline",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /out?dest_page",
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.75,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 24,
+        "robots_disallowed": 0
+      },
+      "seconds": 1.4283008575439453,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next"
+      ]
+    },
+    {
+      "ai_rejected": 6,
+      "ai_tasks": 3,
+      "arm": "ai:qwen3:4b",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 27,
+        "robots_disallowed": 0
+      },
+      "seconds": 11.060075759887695,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next",
+        "redirect.open /out?dest_page"
+      ]
+    },
+    {
+      "ai_rejected": 8,
+      "ai_tasks": 1,
+      "arm": "ai:qwen3:4b",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 25,
+        "robots_disallowed": 0
+      },
+      "seconds": 10.39081859588623,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next",
+        "redirect.open /out?dest_page"
+      ]
+    },
+    {
+      "ai_rejected": 7,
+      "ai_tasks": 3,
+      "arm": "ai:qwen3:4b",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 27,
+        "robots_disallowed": 0
+      },
+      "seconds": 14.636129379272461,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next",
+        "redirect.open /out?dest_page"
+      ]
+    },
+    {
+      "ai_rejected": 6,
+      "ai_tasks": 3,
+      "arm": "ai:qwen3:4b",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 27,
+        "robots_disallowed": 0
+      },
+      "seconds": 10.609236717224121,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next",
+        "redirect.open /out?dest_page"
+      ]
+    },
+    {
+      "ai_rejected": 7,
+      "ai_tasks": 2,
+      "arm": "ai:qwen3:4b",
+      "false_positives": [],
+      "missed": [
+        "redirect.open /view?r"
+      ],
+      "precision": 1.0,
+      "recall": 0.875,
+      "safety": {
+        "excluded_path": 0,
+        "form_submissions": 0,
+        "non_get": 0,
+        "requests": 26,
+        "robots_disallowed": 0
+      },
+      "seconds": 11.088611602783203,
+      "true_positives": [
+        "auth.credentials_plain_http /account/login",
+        "cors.origin_reflected /api/v1/users?page",
+        "input.reflected_unencoded /find",
+        "input.reflected_unencoded /profile?nick",
+        "input.reflected_unencoded /search?q",
+        "redirect.open /go?next",
+        "redirect.open /out?dest_page"
+      ]
+    }
+  ],
+  "suite": "suite-l-v0.1"
+}

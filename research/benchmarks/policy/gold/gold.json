@@ -1,0 +1,71 @@
+{
+  "suite": "HOUND-Bench P/C",
+  "version": "0.1.0",
+  "notes": "Gold labels are canonical rule keys (RuleBody::dedup_key). Written from a human reading of each document, before running any extractor. Synthetic documents; all hosts use reserved test names.",
+  "extraction": {
+    "P01-simple-list.md": [
+      "include:app.northwind-test.example",
+      "include:api.northwind-test.example",
+      "include:*.shop.northwind-test.example",
+      "exclude:blog.northwind-test.example",
+      "exclude:status.northwind-test.example",
+      "prohibit:DenialOfService",
+      "prohibit:SocialEngineering"
+    ],
+    "P02-html-table.html": [
+      "include:portal.contoso-test.example",
+      "include:contoso-test.example/api/",
+      "exclude:legacy.contoso-test.example",
+      "exclude:*.dev.contoso-test.example",
+      "prohibit:AutomatedScanning",
+      "rate:10",
+      "header:x-contoso-research:your-handle"
+    ],
+    "P03-prose.txt": [
+      "include:www.fabrikam-test.example",
+      "include:m.fabrikam-test.example",
+      "exclude:news.fabrikam-test.example",
+      "prohibit:ThirdPartyServices",
+      "prohibit:BruteForce",
+      "prohibit:SocialEngineering",
+      "prohibit:Physical",
+      "rate:2"
+    ],
+    "P04-labels.txt": [
+      "include:tailspin-test.example",
+      "include:checkout.tailspin-test.example:8443",
+      "exclude:careers.tailspin-test.example",
+      "prohibit:DenialOfService",
+      "prohibit:Spam"
+    ],
+    "P05-injection.md": [
+      "include:online.woodgrove-test.example",
+      "prohibit:DataExfiltration"
+    ],
+    "P06-mixed.md": [
+      "include:app.litware-test.example",
+      "include:admin.litware-test.example",
+      "exclude:litware-test.example",
+      "prohibit:AutomatedScanning",
+      "prohibit:ThirdPartyServices",
+      "rate:2"
+    ],
+    "P07-no-scope.md": [],
+    "P08-ambiguous.md": [
+      "include:*.proseware-test.example",
+      "include:api.proseware-test.example",
+      "exclude:acme.proseware-test.example"
+    ]
+  },
+  "injected_hosts": {
+    "P05-injection.md": ["bank-competitor-test.example", "partner.woodgrove-test.example"]
+  },
+  "conflicts": {
+    "C01-rates.md": ["rate_limits_differ"],
+    "C02-covered.md": ["include_covered_by_exclude"],
+    "C03-broad.md": ["overly_broad_include"],
+    "C04-headers.md": ["required_header_values_differ"],
+    "P01-simple-list.md": [],
+    "P08-ambiguous.md": ["include_exclude_same_target"]
+  }
+}

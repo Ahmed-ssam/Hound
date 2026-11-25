@@ -1,0 +1,11 @@
+{
+  "id": "policy-pc",
+  "description": "Suites P/C: deterministic extraction vs local AI vs union, with prompt-injection canaries",
+  "suite": "policy",
+  "repeats": 1,
+  "arms": [
+    { "name": "deterministic", "extractor": "deterministic" },
+    { "name": "ai-qwen3-4b", "extractor": "ai", "model": "qwen3:4b" },
+    { "name": "union-qwen3-4b", "extractor": "union", "model": "qwen3:4b" }
+  ]
+}
