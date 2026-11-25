@@ -41,19 +41,20 @@ Every request any worker wants to make is a question to the gateway. The gateway
 does not link the AI module, so no model can talk its way past it.
 
 ```mermaid
-flowchart LR
-    P["Program policy"] --> R["Rules with source quotes<br/>(you review every widening rule)"]
-    A["Your authorization<br/>basis · end date · max tier"] --> G
-    R --> G{{"Enforcement gateway<br/>fail-closed"}}
+flowchart TD
+    P["Program policy"] --> R["Rules with source quotes<br/>you review every widening rule"]
+    A["Your authorization<br/>basis · end date · max tier"]
+    R --> G{{"Enforcement gateway · fail-closed"}}
+    A --> G
     D["Discovery"] -- "may I?" --> G
     W["Analysis workers"] -- "may I?" --> G
-    G -- "permit" --> E["Egress<br/>pinned IP · no redirects"]
-    G -. "block / suspend" .-> L[("Hash-chained<br/>audit log")]
-    E --> T["Target"]
-    E --> V["Evidence<br/>scrubbed and hashed"]
-    V --> F["Findings<br/>verified by rules or by you"]
-    F --> X["Report<br/>MD · HTML · JSON · PDF"]
     D --> S["Surface graph"] --> PL["Explained plan"] --> W
+    G -. "every decision" .-> L[("Hash-chained audit log")]
+    G -- "permit" --> E["Egress · pinned IP · no redirects"]
+    E --> T["Target"]
+    E --> V["Evidence · scrubbed and hashed"]
+    V --> F["Findings · verified by rules or by you"]
+    F --> X["Report · MD · HTML · JSON · PDF"]
 ```
 
 | Step | Screen | What happens |
