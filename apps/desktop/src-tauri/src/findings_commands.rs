@@ -191,7 +191,9 @@ pub async fn findings_draft_ai(
             prompt_version: rd::PROMPT_VERSION,
             cacheable: false,
         };
-        match hound_ai::router::run(s, &task).await {
+        // Retry a transient cloud blip (server overload / network) a few times;
+        // quota, auth and model errors still fail fast.
+        match hound_ai::router::run_with_retry(s, &task, 3).await {
             Ok(out) => {
                 model = out.model.clone();
                 redactions += out.redactions;

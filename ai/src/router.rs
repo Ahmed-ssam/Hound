@@ -48,6 +48,22 @@ pub enum RouterError {
     Store(#[from] hound_store::StoreError),
 }
 
+impl RouterError {
+    /// A transient provider condition worth retrying: server overload (502/503/504)
+    /// or a network blip. Not quota (429), auth, model-not-found, budget, or any
+    /// router refusal — retrying those would waste quota or never succeed.
+    pub fn is_transient(&self) -> bool {
+        matches!(
+            self,
+            RouterError::Provider(ProviderError::Network(_))
+                | RouterError::Provider(ProviderError::Http {
+                    status: 502..=504,
+                    ..
+                })
+        )
+    }
+}
+
 pub struct Task<'a> {
     pub kind: AiTaskKind,
     pub privacy: PrivacyClass,
@@ -132,6 +148,31 @@ pub async fn run_on(
     task: &Task<'_>,
 ) -> Result<RouterOutput, RouterError> {
     run_inner(store, task, Some(provider_id)).await
+}
+
+/// Like [`run`], but retries up to `attempts` times on a transient provider error
+/// (server overload or a network blip), with exponential backoff. Non-transient
+/// errors — budget, quota, auth, a missing model, a router refusal — return at
+/// once. `attempts` is clamped to at least 1.
+pub async fn run_with_retry(
+    store: &Store,
+    task: &Task<'_>,
+    attempts: u32,
+) -> Result<RouterOutput, RouterError> {
+    let attempts = attempts.max(1);
+    let mut last_err = None;
+    for i in 0..attempts {
+        match run(store, task).await {
+            Ok(out) => return Ok(out),
+            Err(e) if e.is_transient() && i + 1 < attempts => {
+                // 0.5s, 1s, 2s, …
+                tokio::time::sleep(Duration::from_millis(500 << i)).await;
+                last_err = Some(e);
+            }
+            Err(e) => return Err(e),
+        }
+    }
+    Err(last_err.expect("loop runs at least once and only stores transient errors"))
 }
 
 async fn run_inner(
@@ -328,6 +369,29 @@ mod tests {
             select_provider(&s, AiTaskKind::PolicyExtract, PrivacyClass::Sensitive).is_err(),
             "sensitive data stays local"
         );
+    }
+
+    #[test]
+    fn only_overload_and_network_errors_are_transient() {
+        let net = RouterError::Provider(ProviderError::Network("connection reset".into()));
+        assert!(net.is_transient(), "network blips retry");
+        for status in [502u16, 503, 504] {
+            let e = RouterError::Provider(ProviderError::Http {
+                status,
+                message: "busy".into(),
+            });
+            assert!(e.is_transient(), "overload {status} retries");
+        }
+        // Quota, auth, model-gone, bad request and plain 500 fail fast.
+        for status in [400u16, 401, 404, 429, 500] {
+            let e = RouterError::Provider(ProviderError::Http {
+                status,
+                message: "no".into(),
+            });
+            assert!(!e.is_transient(), "{status} must not retry");
+        }
+        assert!(!RouterError::Disabled.is_transient());
+        assert!(!RouterError::Budget(1).is_transient());
     }
 
     #[tokio::test]
