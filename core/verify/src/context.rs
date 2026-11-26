@@ -171,6 +171,7 @@ mod tests {
             impact: String::new(),
             remediation: String::new(),
             limitations: None,
+            ai_draft: None,
             created_at: "n".into(),
             updated_at: "n".into(),
         }

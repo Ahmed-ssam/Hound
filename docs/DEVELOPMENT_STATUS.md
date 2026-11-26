@@ -3,7 +3,7 @@
 > Persistent project document. Update with every change to module status.
 
 **Current phase:** Phase 10: v0.1.0 draft release built and attested by CI; install smoke test 11/11 on a clean Windows Server 2025 runner → publish the draft; Windows 10 and 11 desktop tests still pending
-**Last updated:** 2026-11-25
+**Last updated:** 2026-11-26
 **Branch:** `main` on [github.com/Ahmed-ssam/Hound](https://github.com/Ahmed-ssam/Hound) — Phases 0–10 committed and pushed
 **Repository location:** `Documents\HOUND` (short path required — ADR-0010)
 

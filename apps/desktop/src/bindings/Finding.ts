@@ -2,4 +2,9 @@
 import type { FindingSeverity } from "./FindingSeverity";
 import type { FindingState } from "./FindingState";
 
-export type Finding = { id: string, project_id: string, kind: string, title: string, target: string, state: FindingState, severity: FindingSeverity, confidence: number, description: string, impact: string, remediation: string, limitations: string | null, created_at: string, updated_at: string, };
+export type Finding = { id: string, project_id: string, kind: string, title: string, target: string, state: FindingState, severity: FindingSeverity, confidence: number, description: string, impact: string, remediation: string, limitations: string | null, 
+/**
+ * AI-drafted submission narrative (Auto mode), advisory only. `None` until
+ * drafted; never affects state, severity or verification.
+ */
+ai_draft: string | null, created_at: string, updated_at: string, };

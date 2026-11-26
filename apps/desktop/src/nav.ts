@@ -2,6 +2,7 @@ import type { IconName } from "./components/Icon";
 
 export type RouteId =
   | "dashboard"
+  | "auto"
   | "projects"
   | "policy"
   | "enforcement"
@@ -30,6 +31,7 @@ export const BUILD_PHASE = 10;
 
 export const ROUTES: RouteDef[] = [
   { id: "dashboard", label: "Dashboard", icon: "dashboard", group: "workspace", phase: 1, summary: "", planned: [] },
+  { id: "auto", label: "Auto mode", icon: "target", group: "workspace", phase: 1, summary: "", planned: [] },
   { id: "projects", label: "Projects", icon: "folder", group: "workspace", phase: 1, summary: "", planned: [] },
   {
     id: "policy",

@@ -95,7 +95,27 @@ export function AiSettings() {
                 <span>
                   Allow cloud providers for <strong>policy extraction</strong>
                   <span className="hint" style={{ display: "block", fontSize: 12, color: "var(--text-faint)" }}>
-                    Sends published policy text (with secrets and e-mail addresses redacted). No other task uses cloud AI in this version.
+                    Sends published policy text (with secrets and e-mail addresses redacted).
+                  </span>
+                </span>
+              </label>
+            )}
+            {s.mode === "local_and_cloud" && (
+              <label className="check" style={{ paddingTop: 8 }}>
+                <input
+                  type="checkbox"
+                  checked={s.cloud_tasks.includes("report_draft")}
+                  onChange={(e) =>
+                    save({
+                      ...s,
+                      cloud_tasks: e.target.checked ? [...s.cloud_tasks, "report_draft"] : s.cloud_tasks.filter((t) => t !== "report_draft"),
+                    })
+                  }
+                />
+                <span>
+                  Allow cloud providers for <strong>report drafting</strong> (Auto mode)
+                  <span className="hint" style={{ display: "block", fontSize: 12, color: "var(--text-faint)" }}>
+                    Sends each verified finding's type, target and request summaries (never response bodies), redacted, so the model can write a submission draft.
                   </span>
                 </span>
               </label>

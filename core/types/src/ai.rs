@@ -42,6 +42,8 @@ pub enum AiTaskKind {
     ModelTest,
     /// Lab-only: which parameters deserve a closer look (Phase 8).
     HuntHypotheses,
+    /// Draft a submission narrative for an already-verified finding (Auto mode).
+    ReportDraft,
 }
 
 impl AiTaskKind {
@@ -50,6 +52,7 @@ impl AiTaskKind {
             Self::PolicyExtract => "policy_extract",
             Self::ModelTest => "model_test",
             Self::HuntHypotheses => "hunt_hypotheses",
+            Self::ReportDraft => "report_draft",
         }
     }
 }

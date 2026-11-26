@@ -18,6 +18,7 @@ const LiveInvestigation = lazy(() => import("./screens/Hunt").then((m) => ({ def
 const Findings = lazy(() => import("./screens/Findings").then((m) => ({ default: m.Findings })));
 const Reports = lazy(() => import("./screens/Reports").then((m) => ({ default: m.Reports })));
 const AiSettings = lazy(() => import("./screens/AiSettings").then((m) => ({ default: m.AiSettings })));
+const Auto = lazy(() => import("./screens/Auto").then((m) => ({ default: m.Auto })));
 
 export function App() {
   const [showWelcome, setShowWelcome] = useState(true);
@@ -56,6 +57,7 @@ export function App() {
   let screen;
   if (def.phase > BUILD_PHASE) screen = <PhaseScreen route={def} />;
   else if (route === "dashboard") screen = <Dashboard onOpenProject={openProject} onNewProject={newProject} />;
+  else if (route === "auto") screen = <Auto onGoFindings={() => go("findings")} onGoReports={() => go("reports")} />;
   else if (route === "projects")
     screen = (
       <Projects selectedId={selectedProject} onSelect={setSelectedProject} createOpen={createOpen} setCreateOpen={setCreateOpen} />

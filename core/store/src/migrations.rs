@@ -42,6 +42,11 @@ pub const MIGRATIONS: &[Migration] = &[
         name: "task_params",
         sql: include_str!("../migrations/0006_task_params.sql"),
     },
+    Migration {
+        version: 7,
+        name: "finding_ai_draft",
+        sql: include_str!("../migrations/0007_finding_ai_draft.sql"),
+    },
 ];
 
 pub fn latest_version() -> u32 {
@@ -152,7 +157,7 @@ mod tests {
         })
         .unwrap();
         assert!(called);
-        assert_eq!(applied, vec![1, 2, 3, 4, 5, 6]);
+        assert_eq!(applied, vec![1, 2, 3, 4, 5, 6, 7]);
         assert_eq!(current_version(&c).unwrap(), latest_version());
 
         let again = migrate(&mut c, |_| panic!("no backup when nothing is pending")).unwrap();

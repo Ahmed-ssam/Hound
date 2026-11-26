@@ -3,4 +3,4 @@
 /**
  * AI task kinds (AI_PROVIDERS.md §4). Only `policy_extract` is implemented in Phase 2.
  */
-export type AiTaskKind = "policy_extract" | "model_test" | "hunt_hypotheses";
+export type AiTaskKind = "policy_extract" | "model_test" | "hunt_hypotheses" | "report_draft";

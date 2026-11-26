@@ -29,6 +29,18 @@ Your data (projects, evidence, reports, settings) lives in
 delete that folder yourself if you want it gone. AI provider keys are stored in
 Windows Credential Manager, never in that folder.
 
+## Auto mode (one guided run)
+
+**Auto mode** chains the whole workflow for you. On the **Auto mode** screen:
+
+1. Enter a project name and **paste the program's rules** (scope, exclusions, rate limits). A URL also works, but JavaScript-heavy pages (like Bugcrowd) often give little text, so pasting is more reliable.
+2. Press **Read the rules**. HOUND extracts the policy and shows the **in-scope targets**. This screen is your one checkpoint: confirm the targets, set the highest risk tier and rate, tick that you are authorized, and press **Start the run**.
+3. HOUND then compiles the policy, records your authorization, discovers the surface, plans and runs the hunt, turns observations into findings and — if you asked — drafts a submission for each verified finding with AI. Every request still goes through the same gateway; nothing is sent before your confirmation.
+
+**AI drafts are advisory.** The model receives only each finding's type, target and request summaries (never response bodies), redacted, and writes a submission you must review and edit before sending. A draft that strays off the finding's target, or that just echoes the prompt, is rejected rather than shown. Draft quality depends on the model: a capable cloud model (Gemini, with the cloud opt-in in AI Settings) writes usable drafts; a small local model may not, and its output is simply skipped. AI never changes a finding's state, severity or verification.
+
+Auto mode does the same work as the manual screens below, so use those when you want to review each step yourself.
+
 ## The workflow
 
 | Step | Screen | What you do |

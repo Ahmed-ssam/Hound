@@ -74,6 +74,8 @@ pub struct ReportFinding {
     pub impact: String,
     pub remediation: String,
     pub limitations: Option<String>,
+    /// AI-drafted submission narrative (Auto mode), advisory and review-before-send.
+    pub ai_draft: Option<String>,
     /// (gateway decision id, summary, excerpt)
     pub evidence: Vec<(String, String, String)>,
     pub history: Vec<VerificationRecord>,
@@ -167,6 +169,7 @@ pub fn build(
             impact: f.impact,
             remediation: f.remediation,
             limitations: f.limitations,
+            ai_draft: f.ai_draft,
             evidence,
         });
     }
@@ -356,6 +359,9 @@ fn markdown(m: &ReportModel) -> String {
         if let Some(l) = &f.limitations {
             let _ = writeln!(o, "**Limitations.** {}\n", e(l));
         }
+        if let Some(d) = &f.ai_draft {
+            let _ = writeln!(o, "<details>\n<summary>AI-drafted submission (review and edit before sending)</summary>\n\n{}\n</details>\n", e(d));
+        }
         for (d, s, x) in &f.evidence {
             let _ = writeln!(
                 o,
@@ -455,6 +461,9 @@ fn html(m: &ReportModel) -> String {
         let _ = write!(o, "<p><strong>Description.</strong> {}</p><p><strong>Impact.</strong> {}</p><p><strong>Remediation.</strong> {}</p>", e(&f.description), e(&f.impact), e(&f.remediation));
         if let Some(l) = &f.limitations {
             let _ = write!(o, "<p><strong>Limitations.</strong> {}</p>", e(l));
+        }
+        if let Some(d) = &f.ai_draft {
+            let _ = write!(o, "<details><summary>AI-drafted submission (review and edit before sending)</summary><pre style=\"white-space:pre-wrap\">{}</pre></details>", e(d));
         }
         for (d, sm, x) in &f.evidence {
             let _ = write!(o, "<p><strong>Evidence</strong> — {} (gateway decision <code>{}</code>)</p><pre>{}</pre>", e(sm), e(d), e(x));

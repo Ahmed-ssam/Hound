@@ -110,6 +110,9 @@ pub struct Finding {
     pub impact: String,
     pub remediation: String,
     pub limitations: Option<String>,
+    /// AI-drafted submission narrative (Auto mode), advisory only. `None` until
+    /// drafted; never affects state, severity or verification.
+    pub ai_draft: Option<String>,
     pub created_at: String,
     pub updated_at: String,
 }
@@ -209,4 +212,15 @@ mod tests {
             assert!(!s.can_move_to(*s), "{s:?} self-transition");
         }
     }
+}
+
+/// Result of drafting AI submission narratives for a project's findings.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
+#[ts(export)]
+pub struct DraftReport {
+    pub model: String,
+    pub drafted: u32,
+    /// (finding title, why it was skipped) for findings left without a draft.
+    pub skipped: Vec<(String, String)>,
+    pub redactions: u32,
 }

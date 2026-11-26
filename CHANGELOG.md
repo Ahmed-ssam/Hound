@@ -9,6 +9,7 @@ First release candidate. Built in phases; each phase has a report in
 `docs/reports/`.
 
 ### Added
+- Auto mode: one guided run (paste the rules, confirm scope and authorization once, then discover/hunt/verify/report automatically) with optional AI-drafted, grounded, review-before-send submissions (migration 0007).
 - Desktop app (Tauri 2, Rust core, React) with projects, settings and a dashboard (Phase 1).
 - Policy Center: sources, parsing (HTML/Markdown/text/PDF), deterministic and optional AI extraction with source quotes, review, conflicts, compile and activate (Phase 2).
 - Enforcement: authorization lifecycle, fail-closed gateway with DNS pinning and rate limits, permit-only egress, kill switch, simulator, hash-chained audit log (Phase 3).

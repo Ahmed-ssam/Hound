@@ -133,3 +133,95 @@ pub async fn reports_open_folder(state: State<'_, AppState>) -> R<()> {
         .map_err(|e| HoundError::Storage(format!("could not open the folder: {e}")))?;
     Ok(())
 }
+
+/// Draft an AI submission narrative for each verified / strong-evidence finding
+/// (Auto mode). Advisory only: the model receives HOUND's structured finding
+/// and the request summaries (never raw response bodies), and its text never
+/// changes a finding's state, severity or verification. Grounded: a draft is
+/// kept only if it is about the finding's target.
+#[tauri::command]
+pub async fn findings_draft_ai(
+    state: State<'_, AppState>,
+    project_id: String,
+) -> R<hound_types::findings::DraftReport> {
+    use hound_types::findings::FindingState;
+    use hound_types::report_draft as rd;
+    id("project_id", &project_id)?;
+    let s = store(&state)?;
+    let project = s.get_project(&project_id)?;
+    let program = project.program_name.as_deref();
+    let findings = s.list_findings(&project_id)?;
+    let mut drafted = 0u32;
+    let mut redactions = 0u32;
+    let mut skipped = Vec::new();
+    let mut model = String::new();
+    for f in findings {
+        // Only findings worth submitting get a draft.
+        if !matches!(
+            f.state,
+            FindingState::Verified | FindingState::StrongEvidence
+        ) || f.severity == hound_types::findings::FindingSeverity::None
+        {
+            continue;
+        }
+        let evidence: Vec<String> = s
+            .finding_evidence(&f.id)?
+            .iter()
+            .take(3)
+            .map(|e| e.summary.clone())
+            .collect();
+        let input = rd::build_input(&rd::DraftInput {
+            program,
+            kind: &f.kind,
+            title: &f.title,
+            target: &f.target,
+            severity: f.severity.as_str(),
+            description: &f.description,
+            impact: &f.impact,
+            remediation: &f.remediation,
+            evidence: &evidence,
+        });
+        let task = hound_ai::router::Task {
+            kind: hound_types::ai::AiTaskKind::ReportDraft,
+            privacy: hound_ai::router::PrivacyClass::Project,
+            project_id: Some(&project_id),
+            system: rd::SYSTEM_PROMPT,
+            input: &input,
+            json_schema: None,
+            prompt_version: rd::PROMPT_VERSION,
+            cacheable: false,
+        };
+        match hound_ai::router::run(s, &task).await {
+            Ok(out) => {
+                model = out.model.clone();
+                redactions += out.redactions;
+                match rd::validate(&f.target, &out.text) {
+                    Ok(text) => {
+                        s.set_finding_ai_draft(&f.id, Some(&text))?;
+                        drafted += 1;
+                    }
+                    Err(reason) => skipped.push((f.title.clone(), reason)),
+                }
+            }
+            Err(e) => {
+                // The whole round is reported; one model error is not fatal.
+                skipped.push((f.title.clone(), e.to_string()));
+            }
+        }
+    }
+    let _ = s.log_activity(
+        Some(&project_id),
+        "info",
+        "reports",
+        &format!(
+            "AI drafted {drafted} submission(s); {} skipped",
+            skipped.len()
+        ),
+    );
+    Ok(hound_types::findings::DraftReport {
+        model,
+        drafted,
+        skipped,
+        redactions,
+    })
+}

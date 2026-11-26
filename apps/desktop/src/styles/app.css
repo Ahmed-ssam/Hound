@@ -668,3 +668,13 @@ pre.evidence mark {
   font-size: 12px;
   gap: 5px;
 }
+
+/* Auto mode */
+.banner-amber {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.spin {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}

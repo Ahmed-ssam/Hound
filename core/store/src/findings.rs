@@ -52,7 +52,7 @@ pub struct Transition<'a> {
 }
 
 const EV_COLS: &str = "id, project_id, task_id, observation_id, decision_id, evidence_type, target, summary, blob_key, redactions, collected_at";
-const F_COLS: &str = "id, project_id, kind, title, target, state, severity, confidence, description, impact, remediation, limitations, created_at, updated_at";
+const F_COLS: &str = "id, project_id, kind, title, target, state, severity, confidence, description, impact, remediation, limitations, ai_draft, created_at, updated_at";
 const V_COLS: &str = "id, seq, finding_id, from_state, to_state, method, method_kind, confidence, note, limitations, actor, created_at";
 
 fn evidence_row(r: &Row<'_>) -> rusqlite::Result<Evidence> {
@@ -90,8 +90,9 @@ fn finding_row(r: &Row<'_>) -> rusqlite::Result<RawFinding> {
             impact: r.get(9)?,
             remediation: r.get(10)?,
             limitations: r.get(11)?,
-            created_at: r.get(12)?,
-            updated_at: r.get(13)?,
+            ai_draft: r.get(12)?,
+            created_at: r.get(13)?,
+            updated_at: r.get(14)?,
         },
         state,
         sev,
@@ -228,7 +229,7 @@ impl Store {
         }
         let id = new_id();
         conn.execute(
-            &format!("INSERT INTO findings ({F_COLS}, dedup_key) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, NULL, ?12, ?12, ?13)"),
+            &format!("INSERT INTO findings ({F_COLS}, dedup_key) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, NULL, NULL, ?12, ?12, ?13)"),
             params![
                 id, project_id, d.kind, d.title, d.target, d.initial_state.as_str(), d.severity.as_str(),
                 d.confidence as f64, d.description, d.impact, d.remediation, now, d.dedup_key
@@ -294,6 +295,19 @@ impl Store {
         tx.commit()?;
         drop(conn);
         self.get_finding(finding_id)
+    }
+
+    /// Attach (or replace) the AI-drafted submission narrative. Advisory text
+    /// only: it never changes the finding's state, severity or verification.
+    pub fn set_finding_ai_draft(&self, id: &str, draft: Option<&str>) -> Result<()> {
+        let n = self.conn().execute(
+            "UPDATE findings SET ai_draft = ?2, updated_at = ?3 WHERE id = ?1",
+            params![id, draft, now_rfc3339()],
+        )?;
+        if n == 0 {
+            return Err(StoreError::NotFound(format!("finding {id}")));
+        }
+        Ok(())
     }
 
     pub fn get_finding(&self, id: &str) -> Result<Finding> {
@@ -490,7 +504,7 @@ mod tests {
         // Findings can't be inserted as verified.
         let e = conn
             .execute(
-                "INSERT INTO findings VALUES ('f2', (SELECT project_id FROM findings LIMIT 1), 'k', 't', 'x', 'verified', 'low', 1, 'd2', 'd', 'i', 'r', NULL, 'n', 'n')",
+                "INSERT INTO findings VALUES ('f2', (SELECT project_id FROM findings LIMIT 1), 'k', 't', 'x', 'verified', 'low', 1, 'd2', 'd', 'i', 'r', NULL, 'n', 'n', NULL)",
                 [],
             )
             .unwrap_err();

@@ -156,6 +156,7 @@ pub fn run() {
             hunt_commands::tasks_rerun_analysis,
             hunt_commands::hunt_hypotheses,
             findings_commands::findings_sync,
+            findings_commands::findings_draft_ai,
             findings_commands::findings_list,
             findings_commands::finding_detail,
             findings_commands::finding_action,

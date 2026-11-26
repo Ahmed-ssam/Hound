@@ -13,6 +13,7 @@ pub mod hunt;
 pub mod ids;
 pub mod policy;
 pub mod project;
+pub mod report_draft;
 pub mod settings;
 pub mod surface;
 pub mod system;

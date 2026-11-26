@@ -53,6 +53,7 @@ import type { FindingDetail } from "../bindings/FindingDetail";
 import type { RenderedReport } from "../bindings/RenderedReport";
 import type { ReportOptions } from "../bindings/ReportOptions";
 import type { SyncReport } from "../bindings/SyncReport";
+import type { DraftReport } from "../bindings/DraftReport";
 import type { HypothesisReport } from "../bindings/HypothesisReport";
 
 /** Error thrown by every IPC wrapper; carries field errors for forms. */
@@ -178,6 +179,7 @@ export const ipc = {
 
   // Findings and reports (Phase 7)
   findingsSync: (projectId: string) => call<SyncReport>("findings_sync", { projectId }),
+  findingsDraftAi: (projectId: string) => call<DraftReport>("findings_draft_ai", { projectId }),
   findingsList: (projectId: string) => call<Finding[]>("findings_list", { projectId }),
   findingDetail: (findingId: string) => call<FindingDetail>("finding_detail", { findingId }),
   findingAction: (findingId: string, action: FindingAction) => call<Finding>("finding_action", { findingId, action }),
