@@ -110,6 +110,22 @@ const NEGATIVE_MODALS: &[&str] = &[
     "out of scope",
     "out-of-scope",
 ];
+/// Permissive phrasing. A line that explicitly *allows* a category — and carries
+/// no negative modal — must not be turned into a prohibition (e.g. "Automated
+/// testing is allowed."). Negative modals still win, so a mixed or restrictive
+/// line stays fail-closed.
+const AFFIRMATIVE_MODALS: &[&str] = &[
+    "allowed",
+    "permitted",
+    "acceptable",
+    "encouraged",
+    "is fine",
+    "are fine",
+    "is okay",
+    "are okay",
+    "we permit",
+    "we allow",
+];
 
 fn classify(s: &str) -> Ctx {
     let l = s.to_lowercase();
@@ -356,8 +372,11 @@ pub fn extract(doc: &Document, snapshot_id: &str) -> Extraction {
 
         // ── Prohibited categories ────────────────────────────────────────
         let negative = NEGATIVE_MODALS.iter().any(|p| lower.contains(p));
+        // A line that explicitly permits a category (and is not itself negative)
+        // must not become a prohibition just because it sits in a Rules section.
+        let affirmative = !negative && AFFIRMATIVE_MODALS.iter().any(|p| lower.contains(p));
         let in_restrictive_section = matches!(section_ctx, Ctx::Exclude | Ctx::Rules);
-        if negative || in_restrictive_section {
+        if negative || (in_restrictive_section && !affirmative) {
             for c in TestCategory::ALL {
                 if category_keywords(c)
                     .iter()
@@ -521,6 +540,26 @@ mod tests {
         );
         let e = run("## Rules\nDo not take doses of anything.\n");
         assert!(keys(&e).is_empty(), "{:?}", keys(&e));
+    }
+
+    #[test]
+    fn permissive_lines_do_not_become_prohibitions() {
+        // Regression: a rule that *allows* automated testing was read as a
+        // prohibition, which made the gateway refuse every request.
+        let e = run("## Rules\n- Automated testing is allowed.\n- Maximum 1 request per second.\n");
+        assert!(
+            !keys(&e).iter().any(|k| k.starts_with("prohibit:")),
+            "a permissive line was turned into a prohibition: {:?}",
+            keys(&e)
+        );
+        assert!(keys(&e).contains(&"rate:1".to_string()), "{:?}", keys(&e));
+        // A negative modal still wins, even next to a permissive clause.
+        let e2 = run("## Rules\n- Automated scanning is not allowed, though manual testing is fine.\n");
+        assert!(
+            keys(&e2).contains(&"prohibit:AutomatedScanning".to_string()),
+            "a negative modal must still prohibit: {:?}",
+            keys(&e2)
+        );
     }
 
     #[test]
